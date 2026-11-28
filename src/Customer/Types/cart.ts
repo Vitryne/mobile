@@ -13,7 +13,12 @@ export type CartItemDTO = {
 export type CartResponseDTO = {
   id?: number;
   userId?: number;
+  // Soma dos itens, sem frete
   totalValueForecast?: number;
+  // Frete fixo por pedido; zero com o carrinho vazio
+  shippingAmount?: number;
+  // totalValueForecast + shippingAmount
+  totalAmount?: number;
   updatedAt?: string;
   items?: CartItemDTO[];
 };
@@ -32,5 +37,7 @@ export type CartItem = {
 
 export type Cart = {
   items: CartItem[];
+  subtotal: number;
+  shipping: number;
   total: number;
 };

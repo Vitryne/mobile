@@ -6,12 +6,11 @@ import {
 } from "@/Customer/Api/cart";
 import type { Cart, CartItem } from "@/Customer/Types/cart";
 import { ApiError } from "@/Shared/Api/apiConfig";
-import { FIXED_SHIPPING_FEE } from "@/Shared/Constants/shipping";
 import { roundCurrency } from "@/Shared/Utils/roundCurrency";
 import { useFocusEffect } from "@react-navigation/native";
 import { useCallback, useRef, useState } from "react";
 
-const EMPTY_CART: Cart = { items: [], total: 0 };
+const EMPTY_CART: Cart = { items: [], subtotal: 0, shipping: 0, total: 0 };
 
 export function getCartErrorMessage(error: unknown, fallback: string) {
   if (error instanceof ApiError) {
@@ -124,11 +123,10 @@ export function useCart() {
   const itemCount = cart.items.reduce((sum, item) => sum + item.quantity, 0);
   const isEmpty = cart.items.length === 0;
 
-  const subtotal = roundCurrency(
-    cart.items.reduce((sum, item) => sum + item.quantity * item.price, 0),
-  );
-  const delivery = isEmpty ? 0 : FIXED_SHIPPING_FEE;
-  const total = isEmpty ? 0 : roundCurrency(subtotal + delivery);
+  // Valores calculados pelo backend (frete incluso no total)
+  const subtotal = roundCurrency(cart.subtotal);
+  const delivery = roundCurrency(cart.shipping);
+  const total = roundCurrency(cart.total);
 
   return {
     items: cart.items,

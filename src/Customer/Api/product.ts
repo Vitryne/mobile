@@ -3,6 +3,7 @@ import type {
   ProductClientResponseDTO,
 } from "@/Customer/Types/product";
 import { api } from "@/Shared/Api/apiConfig";
+import type { PageResponse, PageResponseDTO } from "@/Shared/Types/page";
 
 function mapProduct(dto: ProductClientResponseDTO): Product {
   const price = dto.price ?? 0;
@@ -46,13 +47,43 @@ async function fetchProduct(id: number): Promise<Product> {
   return mapProduct(response.data);
 }
 
+// Máximo aceito pelo backend por página
+const PRODUCTS_PAGE_SIZE = 50;
+
 /**
- * GET /product
+ * GET /product?page={page}&size={size}
  */
-async function fetchProducts(): Promise<Product[]> {
-  const response = await api.get<ProductClientResponseDTO[]>("/product");
-  console.log("fetchProduct response 2:", response.data); // Log the response data for debugging
-  return response.data.map(mapProduct);
+async function fetchProductsPage(
+  page: number,
+  size: number = PRODUCTS_PAGE_SIZE,
+): Promise<PageResponse<Product>> {
+  const response = await api.get<PageResponseDTO<ProductClientResponseDTO>>(
+    `/product?page=${page}&size=${size}`,
+  );
+  const data = response.data;
+
+  return {
+    content: (data.content ?? []).map(mapProduct),
+    page: data.page ?? page,
+    size: data.size ?? size,
+    totalElements: data.totalElements ?? 0,
+    totalPages: data.totalPages ?? 0,
+  };
 }
 
-export { fetchProduct, fetchProducts };
+/**
+ * Busca todas as páginas do catálogo (Home e Categoria filtram no app)
+ */
+async function fetchProducts(): Promise<Product[]> {
+  const first = await fetchProductsPage(0);
+  const products = [...first.content];
+
+  for (let page = 1; page < first.totalPages; page++) {
+    const next = await fetchProductsPage(page);
+    products.push(...next.content);
+  }
+
+  return products;
+}
+
+export { fetchProduct, fetchProducts, fetchProductsPage };
