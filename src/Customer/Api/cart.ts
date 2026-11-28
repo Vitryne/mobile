@@ -19,11 +19,16 @@ function mapCart(dto: CartResponseDTO): Cart {
     };
   });
 
+  const subtotal =
+    dto.totalValueForecast ??
+    items.reduce((sum, item) => sum + item.subtotal, 0);
+  const shipping = dto.shippingAmount ?? 0;
+
   return {
     items,
-    total:
-      dto.totalValueForecast ??
-      items.reduce((sum, item) => sum + item.subtotal, 0),
+    subtotal,
+    shipping,
+    total: dto.totalAmount ?? subtotal + shipping,
   };
 }
 
