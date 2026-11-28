@@ -9,14 +9,6 @@ import {
 export const SCREEN_PADDING = 22;
 export const PRODUCT_GAP = 12;
 
-const softShadow = {
-  shadowColor: "#000000",
-  shadowOffset: { width: 0, height: 2 },
-  shadowOpacity: 0.06,
-  shadowRadius: 8,
-  elevation: 2,
-} as const;
-
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -218,65 +210,12 @@ export const styles = StyleSheet.create({
     gap: spacing.md,
   },
 
-  store_card: {
-    width: 176,
-    padding: spacing.sm,
-    borderRadius: 20,
-    backgroundColor: colors.white,
-    ...softShadow,
-  },
-
-  store_image: {
-    height: 96,
-    padding: spacing.sm,
-    borderRadius: 14,
-    overflow: "hidden",
+  stores_feedback: {
+    minHeight: 96,
+    paddingHorizontal: SCREEN_PADDING,
+    gap: spacing.sm,
     alignItems: "flex-start",
-  },
-
-  store_image_radius: {
-    borderRadius: 14,
-  },
-
-  store_tag: {
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 3,
-    borderRadius: radius.full,
-    backgroundColor: colors.white,
-  },
-
-  store_tag_text: {
-    fontSize: 9,
-    fontWeight: "700",
-    letterSpacing: 0.4,
-    color: colors.text,
-  },
-
-  store_name: {
-    marginTop: spacing.sm,
-    fontSize: 13,
-    fontWeight: "700",
-    color: colors.text,
-  },
-
-  store_meta: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing.xs,
-    marginTop: spacing.xs,
-    marginBottom: spacing.xs,
-  },
-
-  store_meta_text: {
-    fontSize: 11,
-    color: colors.textMuted,
-  },
-
-  store_meta_dot: {
-    width: 4,
-    height: 4,
-    borderRadius: radius.full,
-    backgroundColor: colors.textMuted,
+    justifyContent: "center",
   },
 
   products_feedback: {

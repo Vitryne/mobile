@@ -1,4 +1,4 @@
-import { Feather, Ionicons } from "@expo/vector-icons";
+import { Feather } from "@expo/vector-icons";
 import type { BottomTabNavigationProp } from "@react-navigation/bottom-tabs";
 import {
   useNavigation,
@@ -8,6 +8,7 @@ import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { LinearGradient } from "expo-linear-gradient";
 import { useCallback, useState } from "react";
 import {
+  ActivityIndicator,
   Animated,
   FlatList,
   Image,
@@ -29,26 +30,26 @@ import { useAddresses } from "../../../../Hooks/useAddresses";
 import { useCartCount } from "../../../../Hooks/useCartCount";
 import { useProducts } from "../../../../Hooks/useProducts";
 import { useRevealOnScrollUp } from "../../../../Hooks/useRevealOnScrollUp";
+import { useStores } from "../../../../Hooks/useStores";
 import type {
   CustomerStackParamList,
   CustomerTabParamList,
 } from "../../../../Types/navigation";
+import type { Store } from "../../../../Types/store";
 
 import { HomeHeader } from "../../Components/Header";
 import { ProductCard } from "../../Components/ProductCard";
+import { StoreCard } from "../../Components/StoreCard";
 
 import {
   BANNERS,
   CATEGORIES,
-  STORES,
   type HomeBanner,
   type HomeCategory,
-  type HomeStore,
 } from "../../Data/data";
 
 import { PRODUCT_GAP, SCREEN_PADDING, styles } from "./styles";
 
-const STAR_COLOR = "#F5A623";
 const SEARCH_AREA_HEIGHT = 62;
 
 type HomeNavigation = CompositeNavigationProp<
@@ -181,43 +182,6 @@ function PromoBanner({ item, width, total, activeIndex }: PromoBannerProps) {
   );
 }
 
-function StoreCard({ item }: { item: HomeStore }) {
-  return (
-    <Pressable
-      style={styles.store_card}
-      accessibilityRole="button"
-      accessibilityLabel={item.name}
-    >
-      <ImageBackground
-        source={item.image}
-        style={styles.store_image}
-        imageStyle={styles.store_image_radius}
-        resizeMode="cover"
-      >
-        {item.tag ? (
-          <View style={styles.store_tag}>
-            <Text style={styles.store_tag_text}>{item.tag}</Text>
-          </View>
-        ) : null}
-      </ImageBackground>
-
-      <Text style={styles.store_name} numberOfLines={1}>
-        {item.name}
-      </Text>
-
-      <View style={styles.store_meta}>
-        <Ionicons name="star" size={11} color={STAR_COLOR} />
-
-        <Text style={styles.store_meta_text}>
-          {item.distance} · {item.rating}
-        </Text>
-
-        <View style={styles.store_meta_dot} />
-      </View>
-    </Pressable>
-  );
-}
-
 const searchStyles = StyleSheet.create({
   touch_area: {
     height: 48,
@@ -241,6 +205,14 @@ export function Home() {
     errorMessage: productsError,
     reload: reloadProducts,
   } = useProducts();
+
+  const {
+    stores,
+    loading: isLoadingStores,
+    error: storesError,
+    reload: reloadStores,
+    loadMore: loadMoreStores,
+  } = useStores();
 
   const { cartCount } = useCartCount();
 
@@ -334,8 +306,8 @@ export function Home() {
     />
   );
 
-  const renderStore = ({ item }: ListRenderItemInfo<HomeStore>) => (
-    <StoreCard item={item} />
+  const renderStore = ({ item }: ListRenderItemInfo<Store>) => (
+    <StoreCard store={item} />
   );
 
   return (
@@ -388,15 +360,45 @@ export function Home() {
 
           <SectionHeader title="Lojas perto de você" inlineLink />
 
-          <FlatList
-            data={STORES}
-            keyExtractor={(item) => item.id}
-            renderItem={renderStore}
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            style={styles.horizontal_list}
-            contentContainerStyle={styles.store_list_content}
-          />
+          {isLoadingStores ? (
+            <View style={styles.stores_feedback}>
+              <ActivityIndicator color={colors.primary} />
+            </View>
+          ) : storesError ? (
+            <View style={styles.stores_feedback}>
+              <Text
+                style={[styles.products_message, styles.products_message_error]}
+              >
+                {storesError}
+              </Text>
+
+              <Pressable
+                onPress={reloadStores}
+                hitSlop={8}
+                accessibilityRole="button"
+              >
+                <Text style={styles.section_link}>Tentar novamente</Text>
+              </Pressable>
+            </View>
+          ) : stores.length === 0 ? (
+            <View style={styles.stores_feedback}>
+              <Text style={styles.products_message}>
+                Nenhuma loja disponível no momento
+              </Text>
+            </View>
+          ) : (
+            <FlatList
+              data={stores}
+              keyExtractor={(item) => String(item.id)}
+              renderItem={renderStore}
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              onEndReached={loadMoreStores}
+              onEndReachedThreshold={0.5}
+              style={styles.horizontal_list}
+              contentContainerStyle={styles.store_list_content}
+            />
+          )}
 
           <SectionHeader title="Recomendados para você" />
 
