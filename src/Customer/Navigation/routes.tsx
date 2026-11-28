@@ -20,6 +20,7 @@ import { RegisterAuthenticator } from "../Screens/Register/Screens/RegisterAuthe
 import { RegisterConfirmData } from "../Screens/Register/Screens/RegisterConfirmData";
 import { RegisterPersonalData } from "../Screens/Register/Screens/RegisterPersonalData";
 import { Starter } from "../Screens/Starter";
+import { StoreProfile } from "../Screens/StoreProfile";
 import { MainTabs } from "./tabs";
 
 const Stack = createNativeStackNavigator<CustomerStackParamList>();
@@ -89,6 +90,11 @@ export function CustomerRoutes() {
         <Stack.Screen
           name="Product"
           component={Product}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="StoreProfile"
+          component={StoreProfile}
           options={{ headerShown: false }}
         />
         <Stack.Screen

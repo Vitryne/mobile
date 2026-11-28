@@ -7,9 +7,10 @@ import { styles } from "./styles";
 
 export type StoreCardProps = {
   store: Store;
+  onPress?: () => void;
 };
 
-export function StoreCard({ store }: StoreCardProps) {
+export function StoreCard({ store, onPress }: StoreCardProps) {
   const imageUrl = store.bannerUrl ?? store.photoUrl;
 
   const details = [
@@ -24,6 +25,7 @@ export function StoreCard({ store }: StoreCardProps) {
   return (
     <Pressable
       style={styles.card}
+      onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={store.name}
     >

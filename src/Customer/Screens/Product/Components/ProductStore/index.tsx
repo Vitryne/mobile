@@ -1,37 +1,57 @@
 import type { ProductStoreProps } from "@/Customer/Types/product";
-import { colors } from "@/Shared/Styles/commonStyles";
-import { Ionicons } from "@expo/vector-icons";
-import { Text, View } from "react-native";
+import { Image, Pressable, Text, View } from "react-native";
 import { styles } from "./styles";
 
-export function ProductStore({ store }: ProductStoreProps) {
+export function ProductStore({ store, onPress }: ProductStoreProps) {
   return (
-    <View style={styles.container}>
-      <View style={styles.avatar}>
-        <Text style={styles.avatar_text}>{store.initials}</Text>
-      </View>
+    <Pressable
+      style={styles.container}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`Ver loja ${store.name}`}
+    >
+      {store.photoUrl ? (
+        <Image
+          source={{ uri: store.photoUrl }}
+          style={styles.avatar}
+          resizeMode="cover"
+        />
+      ) : (
+        <View style={[styles.avatar, styles.avatar_placeholder]}>
+          {store.initials ? (
+            <Text style={styles.avatar_text}>{store.initials}</Text>
+          ) : null}
+        </View>
+      )}
 
       <View style={styles.info}>
-        <Text style={styles.name}>{store.name}</Text>
+        <Text style={styles.name} numberOfLines={1}>
+          {store.name}
+        </Text>
 
-        <View style={styles.meta_row}>
-          <Ionicons name="star" size={12} color={colors.warning} />
-          <Text style={styles.meta_text}>
-            {`${store.rating} · ${store.distance} · entrega em ${store.deliveryTime}`}
+        {store.isLoading ? (
+          <View style={styles.details_placeholder} />
+        ) : store.details ? (
+          <Text style={styles.details} numberOfLines={1}>
+            {store.details}
+          </Text>
+        ) : null}
+      </View>
+
+      {store.isLoading ? (
+        <View style={styles.status_placeholder} />
+      ) : store.isOpen !== null ? (
+        <View style={[styles.status, !store.isOpen && styles.status_closed]}>
+          <Text
+            style={[
+              styles.status_text,
+              !store.isOpen && styles.status_text_closed,
+            ]}
+          >
+            {store.isOpen ? "ABERTA" : "FECHADA"}
           </Text>
         </View>
-      </View>
-
-      <View style={[styles.status, !store.isOpen && styles.status_closed]}>
-        <Text
-          style={[
-            styles.status_text,
-            !store.isOpen && styles.status_text_closed,
-          ]}
-        >
-          {store.isOpen ? "ABERTA" : "FECHADA"}
-        </Text>
-      </View>
-    </View>
+      ) : null}
+    </Pressable>
   );
 }

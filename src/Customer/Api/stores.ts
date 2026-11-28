@@ -6,6 +6,12 @@ import type {
 import { api } from "@/Shared/Api/apiConfig";
 import type { PageResponseDTO } from "@/Shared/Types/page";
 
+// Máximo aceito pelo backend por página
+const MAX_PAGE_SIZE = 50;
+
+// Lojas já recebidas, por id (usado por getStoreById)
+const storeCache = new Map<number, Store>();
+
 function mapStore(dto: StoreCatalogItemDTO): Store {
   return {
     id: dto.id ?? 0,
@@ -34,12 +40,40 @@ async function getStores(page: number, size: number): Promise<StoresPage> {
     `/stores?page=${page}&size=${size}`,
   );
   const data = response.data;
+  const items = (data.content ?? []).map(mapStore);
+
+  items.forEach((store) => storeCache.set(store.id, store));
 
   return {
-    items: (data.content ?? []).map(mapStore),
+    items,
     page: data.page ?? page,
     totalPages: data.totalPages ?? 0,
   };
 }
 
-export { getStores };
+/**
+ * Loja pelo id; null quando não está entre as lojas ativas.
+ * Temporário: percorre GET /stores até achar a loja, até o back criar
+ * GET /stores/{id}. O resultado fica em cache para não repetir a busca.
+ */
+async function getStoreById(id: number): Promise<Store | null> {
+  const cached = storeCache.get(id);
+  if (cached) return cached;
+
+  let page = 0;
+  let totalPages = 1;
+
+  while (page < totalPages) {
+    const result = await getStores(page, MAX_PAGE_SIZE);
+    const found = result.items.find((store) => store.id === id);
+
+    if (found) return found;
+
+    totalPages = result.totalPages;
+    page++;
+  }
+
+  return null;
+}
+
+export { getStoreById, getStores };

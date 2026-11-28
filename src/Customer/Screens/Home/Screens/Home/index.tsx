@@ -306,8 +306,12 @@ export function Home() {
     />
   );
 
+  function handleOpenStore(store: Store) {
+    navigation.navigate("StoreProfile", { storeId: store.id, store });
+  }
+
   const renderStore = ({ item }: ListRenderItemInfo<Store>) => (
-    <StoreCard store={item} />
+    <StoreCard store={item} onPress={() => handleOpenStore(item)} />
   );
 
   return (
