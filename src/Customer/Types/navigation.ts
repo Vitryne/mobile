@@ -1,4 +1,5 @@
 import type { NavigatorScreenParams } from "@react-navigation/native";
+import type { Store } from "./store";
 
 export type AddressData = {
   cep: string;
@@ -26,6 +27,7 @@ export type CustomerStackParamList = {
   Login: undefined;
   MainTabs: NavigatorScreenParams<CustomerTabParamList>;
   Product: { productId: number };
+  StoreProfile: { storeId: number; store?: Store };
   PaymentCard: undefined;
   PaymentMethods: undefined;
   Cart: undefined;

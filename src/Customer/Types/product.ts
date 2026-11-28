@@ -23,6 +23,17 @@ export type ProductClientResponseDTO = {
   availableProduct?: boolean;
   newProduct?: boolean;
   onSale?: boolean;
+  store?: ProductStoreSummaryDTO | null;
+};
+
+export type ProductStoreSummaryDTO = {
+  id?: number;
+  name?: string;
+};
+
+export type ProductStoreSummary = {
+  id: number;
+  name: string;
 };
 
 export type Product = {
@@ -40,6 +51,7 @@ export type Product = {
   sizes: ProductSize[];
   isAvailable: boolean;
   isNew: boolean;
+  store: ProductStoreSummary | null;
 };
 
 export type ProductHeaderProps = {
@@ -60,10 +72,10 @@ export type ProductGalleryProps = {
 export type ProductStoreData = {
   name: string;
   initials: string;
-  rating: string;
-  distance: string;
-  deliveryTime: string;
-  isOpen: boolean;
+  photoUrl: string | null;
+  details: string;
+  isOpen: boolean | null;
+  isLoading: boolean;
 };
 
 export type ProductSize = {
@@ -103,6 +115,7 @@ export type ProductData = {
 
 export type ProductStoreProps = {
   store: ProductStoreData;
+  onPress: () => void;
 };
 
 export type ProductInfoProps = {

@@ -9,6 +9,7 @@ function mapProduct(dto: ProductClientResponseDTO): Product {
   const price = dto.price ?? 0;
   const finalPrice = dto.finalPrice ?? price;
   const onSale = dto.onSale ?? false;
+  const promotionalPrice = dto.promotionalPrice ?? finalPrice;
 
   return {
     id: dto.id ?? 0,
@@ -22,7 +23,7 @@ function mapProduct(dto: ProductClientResponseDTO): Product {
     onSale,
     discountPercent:
       onSale && price > 0
-        ? Math.max(0, Math.round((1 - finalPrice / price) * 100))
+        ? Math.max(0, Math.round((1 - promotionalPrice / price) * 100))
         : 0,
     photoUrls: dto.photoUrls ?? [],
     sizes: (dto.availableSizes ?? []).map((size) => ({
@@ -33,6 +34,10 @@ function mapProduct(dto: ProductClientResponseDTO): Product {
     })),
     isAvailable: dto.availableProduct ?? false,
     isNew: dto.newProduct ?? false,
+    store:
+      dto.store?.id !== undefined
+        ? { id: dto.store.id, name: dto.store.name ?? "" }
+        : null,
   };
 }
 
@@ -86,4 +91,14 @@ async function fetchProducts(): Promise<Product[]> {
   return products;
 }
 
-export { fetchProduct, fetchProducts, fetchProductsPage };
+/**
+ * Produtos ativos de uma loja.
+ * Temporário: percorre GET /product inteiro e filtra no app até o back
+ * criar o filtro de produtos por loja.
+ */
+async function getStoreProducts(storeId: number): Promise<Product[]> {
+  const products = await fetchProducts();
+  return products.filter((product) => product.store?.id === storeId);
+}
+
+export { fetchProduct, fetchProducts, fetchProductsPage, getStoreProducts };

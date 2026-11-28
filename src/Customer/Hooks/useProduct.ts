@@ -2,6 +2,7 @@ import { addCartItem } from "@/Customer/Api/cart";
 import { fetchProduct } from "@/Customer/Api/product";
 import { getCartErrorMessage } from "@/Customer/Hooks/useCart";
 import { useCartCount } from "@/Customer/Hooks/useCartCount";
+import { useStoreProfile } from "@/Customer/Hooks/useStoreProfile";
 import type { CustomerStackParamList } from "@/Customer/Types/navigation";
 import type {
   Product,
@@ -30,16 +31,6 @@ const FALLBACK_IMAGES: ImageSourcePropType[] = [
   require("../../../assets/Images/detail_2.jpg"),
   require("../../../assets/Images/detail_3.jpg"),
 ];
-
-// Mockado até a API de loja existir
-const STORE_MOCK: ProductStoreData = {
-  name: "Atelier Norte",
-  initials: "AN",
-  rating: "4.9",
-  distance: "1.2 km",
-  deliveryTime: "45-60 min",
-  isOpen: true,
-};
 
 // Mockado até a API de entrega existir
 const DELIVERY_MOCK = {
@@ -79,7 +70,7 @@ function splitPrice(value: number) {
   };
 }
 
-function toProductData(product: Product): ProductData {
+function toProductData(product: Product, store: ProductStoreData): ProductData {
   const { price, priceCents } = splitPrice(product.finalPrice);
 
   return {
@@ -94,7 +85,7 @@ function toProductData(product: Product): ProductData {
     installments: `em até ${INSTALLMENTS}× ${formatPrice(product.finalPrice / INSTALLMENTS)} sem juros`,
     description: product.description,
     ...DELIVERY_MOCK,
-    store: STORE_MOCK,
+    store,
     sizes: product.sizes,
     reviews: REVIEWS_MOCK,
   };
@@ -158,6 +149,28 @@ export function useProduct() {
     };
   }, [productId, reloadKey]);
 
+  const storeId = product?.store?.id;
+  const storeProfile = useStoreProfile(storeId);
+
+  // Enquanto a loja carrega, mostra só o nome que veio com o produto
+  const storeData: ProductStoreData = storeProfile.store
+    ? {
+        name: storeProfile.store.name,
+        initials: storeProfile.initials,
+        photoUrl: storeProfile.store.photoUrl,
+        details: storeProfile.details,
+        isOpen: storeProfile.store.isOpen,
+        isLoading: false,
+      }
+    : {
+        name: product?.store?.name ?? "",
+        initials: "",
+        photoUrl: null,
+        details: "",
+        isOpen: null,
+        isLoading: storeProfile.loading,
+      };
+
   const firstAvailableSize =
     product?.sizes.find((size) => size.available)?.label ?? "";
   const selectedSize = chosenSize ?? firstAvailableSize;
@@ -190,7 +203,12 @@ export function useProduct() {
   }
 
   function handleGoToStore() {
-    console.log("ir para a loja");
+    if (storeId === undefined) return;
+
+    navigation.navigate("StoreProfile", {
+      storeId,
+      store: storeProfile.store ?? undefined,
+    });
   }
 
   function handleGoToCart() {
@@ -240,7 +258,7 @@ export function useProduct() {
   }
 
   return {
-    product: product ? toProductData(product) : null,
+    product: product ? toProductData(product, storeData) : null,
     images,
     isLoading,
     errorMessage,

@@ -91,7 +91,7 @@ export function Product() {
         />
 
         <View style={styles.sheet}>
-          <ProductStore store={product.store} />
+          <ProductStore store={product.store} onPress={handleGoToStore} />
 
           <ProductInfo product={product} />
 
