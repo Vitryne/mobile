@@ -18,6 +18,8 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { AppRefreshControl } from "../../../../Shared/Components/AppRefreshControl";
+import { useRefresh } from "../../../../Shared/Hooks/useRefresh";
 import { colors } from "../../../../Shared/Styles/commonStyles";
 import { useOrders } from "../../../Hooks/useOrders";
 import type {
@@ -45,8 +47,10 @@ export function Orders() {
 
   const { width } = useWindowDimensions();
 
-  const { activeOrders, orderHistory, isLoading, loadError, reload } =
+  const { activeOrders, orderHistory, isLoading, loadError, reload, refresh } =
     useOrders();
+
+  const { refreshing, onRefresh } = useRefresh(refresh);
 
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -198,6 +202,9 @@ export function Orders() {
           style={styles.scroll}
           contentContainerStyle={styles.scroll_content}
           showsVerticalScrollIndicator={false}
+          refreshControl={
+            <AppRefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+          }
         >
           <View style={styles.header}>
             <Text style={styles.title}>Pedidos</Text>

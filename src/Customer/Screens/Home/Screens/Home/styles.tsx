@@ -8,6 +8,7 @@ import {
 
 export const SCREEN_PADDING = 22;
 export const PRODUCT_GAP = 12;
+export const BANNER_GAP = 12;
 
 export const styles = StyleSheet.create({
   container: {
@@ -91,6 +92,8 @@ export const styles = StyleSheet.create({
   banner_section: {
     marginTop: SCREEN_PADDING,
     paddingHorizontal: SCREEN_PADDING,
+    // A lista invade o padding direito pelo tamanho do espaço entre cards
+    overflow: "visible",
   },
 
   banner_card: {
@@ -133,17 +136,8 @@ export const styles = StyleSheet.create({
     color: colors.white,
   },
 
-  banner_footer: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-
-  banner_footer_side: {
-    flex: 1,
-    alignItems: "flex-start",
-  },
-
   banner_button: {
+    alignSelf: "flex-start",
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
@@ -159,9 +153,15 @@ export const styles = StyleSheet.create({
     color: colors.white,
   },
 
+  // Alinhado ao centro do botão "Ver agora" (34px, a spacing.md do fundo)
   banner_dots: {
+    position: "absolute",
+    left: SCREEN_PADDING,
+    bottom: spacing.md,
+    height: 34,
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "center",
     gap: spacing.xs,
   },
 

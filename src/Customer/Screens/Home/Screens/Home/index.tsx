@@ -6,7 +6,7 @@ import {
 } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { LinearGradient } from "expo-linear-gradient";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Animated,
@@ -25,6 +25,8 @@ import {
 
 import CatalogSearch from "../../../../../Customer/Components/CatalogSearch";
 import { SearchBar } from "../../../../../Customer/Components/SearchBar";
+import { AppRefreshControl } from "../../../../../Shared/Components/AppRefreshControl";
+import { useRefresh } from "../../../../../Shared/Hooks/useRefresh";
 import { colors } from "../../../../../Shared/Styles/commonStyles";
 import { useAddresses } from "../../../../Hooks/useAddresses";
 import { useCartCount } from "../../../../Hooks/useCartCount";
@@ -48,9 +50,10 @@ import {
   type HomeCategory,
 } from "../../Data/data";
 
-import { PRODUCT_GAP, SCREEN_PADDING, styles } from "./styles";
+import { BANNER_GAP, PRODUCT_GAP, SCREEN_PADDING, styles } from "./styles";
 
 const SEARCH_AREA_HEIGHT = 62;
+const BANNER_AUTOPLAY_MS = 3000;
 
 type HomeNavigation = CompositeNavigationProp<
   BottomTabNavigationProp<CustomerTabParamList, "Home">,
@@ -129,15 +132,13 @@ function CategoryItem({ item, selected, onPress }: CategoryItemProps) {
 type PromoBannerProps = {
   item: HomeBanner;
   width: number;
-  total: number;
-  activeIndex: number;
 };
 
-function PromoBanner({ item, width, total, activeIndex }: PromoBannerProps) {
+function PromoBanner({ item, width }: PromoBannerProps) {
   return (
     <ImageBackground
       source={item.image}
-      style={[styles.banner_card, { width }]}
+      style={[styles.banner_card, { width, marginRight: BANNER_GAP }]}
       imageStyle={styles.banner_image}
       resizeMode="cover"
     >
@@ -154,31 +155,36 @@ function PromoBanner({ item, width, total, activeIndex }: PromoBannerProps) {
 
         <Text style={styles.banner_title}>{item.title}</Text>
 
-        <View style={styles.banner_footer}>
-          <View style={styles.banner_footer_side}>
-            <Pressable style={styles.banner_button} accessibilityRole="button">
-              <Text style={styles.banner_button_text}>{item.cta}</Text>
+        <Pressable style={styles.banner_button} accessibilityRole="button">
+          <Text style={styles.banner_button_text}>{item.cta}</Text>
 
-              <Feather name="arrow-right" size={14} color={colors.white} />
-            </Pressable>
-          </View>
-
-          <View style={styles.banner_dots}>
-            {Array.from({ length: total }, (_, index) => (
-              <View
-                key={index}
-                style={[
-                  styles.banner_dot,
-                  index === activeIndex && styles.banner_dot_active,
-                ]}
-              />
-            ))}
-          </View>
-
-          <View style={styles.banner_footer_side} />
-        </View>
+          <Feather name="arrow-right" size={14} color={colors.white} />
+        </Pressable>
       </LinearGradient>
     </ImageBackground>
+  );
+}
+
+type BannerDotsProps = {
+  total: number;
+  activeIndex: number;
+  width: number;
+};
+
+// Fica fora dos slides, por cima da lista, para não andar com a imagem
+function BannerDots({ total, activeIndex, width }: BannerDotsProps) {
+  return (
+    <View pointerEvents="none" style={[styles.banner_dots, { width }]}>
+      {Array.from({ length: total }, (_, index) => (
+        <View
+          key={index}
+          style={[
+            styles.banner_dot,
+            index === activeIndex && styles.banner_dot_active,
+          ]}
+        />
+      ))}
+    </View>
   );
 }
 
@@ -204,6 +210,7 @@ export function Home() {
     isLoading: isLoadingProducts,
     errorMessage: productsError,
     reload: reloadProducts,
+    refresh: refreshProducts,
   } = useProducts();
 
   const {
@@ -211,12 +218,21 @@ export function Home() {
     loading: isLoadingStores,
     error: storesError,
     reload: reloadStores,
+    refresh: refreshStores,
     loadMore: loadMoreStores,
   } = useStores();
 
   const { cartCount } = useCartCount();
 
-  const { selectedAddress, loading: isLoadingAddress } = useAddresses();
+  const {
+    selectedAddress,
+    loading: isLoadingAddress,
+    refresh: refreshAddresses,
+  } = useAddresses();
+
+  const { refreshing, onRefresh } = useRefresh(() =>
+    Promise.all([refreshStores(), refreshProducts(), refreshAddresses()]),
+  );
 
   const deliveryAddressLabel = selectedAddress
     ? [selectedAddress.neighborhood, selectedAddress.city]
@@ -233,6 +249,9 @@ export function Home() {
   );
 
   const [bannerIndex, setBannerIndex] = useState(0);
+  const [bannerResumeKey, setBannerResumeKey] = useState(0);
+  const bannerListRef = useRef<FlatList<HomeBanner>>(null);
+  const bannerDraggingRef = useRef(false);
 
   const [favorites, setFavorites] = useState<Record<number, boolean>>({});
 
@@ -278,16 +297,48 @@ export function Home() {
     });
   }
 
+  // Cada página = card + espaço; a lista tem essa mesma largura,
+  // então o pagingEnabled (inclusive no web) para certinho em cada card
+  const bannerPageWidth = contentWidth + BANNER_GAP;
+
   const handleBannerScroll = useCallback(
     (event: NativeSyntheticEvent<NativeScrollEvent>) => {
       const index = Math.round(
-        event.nativeEvent.contentOffset.x / contentWidth,
+        event.nativeEvent.contentOffset.x / bannerPageWidth,
       );
 
       setBannerIndex((previous) => (previous === index ? previous : index));
     },
-    [contentWidth],
+    [bannerPageWidth],
   );
+
+  function handleBannerDragStart() {
+    bannerDraggingRef.current = true;
+  }
+
+  function handleBannerDragEnd() {
+    bannerDraggingRef.current = false;
+    // Reinicia a contagem mesmo se o usuário voltar para o mesmo banner
+    setBannerResumeKey((key) => key + 1);
+  }
+
+  // Avança sozinho; a contagem recomeça a cada troca de banner
+  useEffect(() => {
+    if (BANNERS.length < 2) return;
+
+    const timer = setTimeout(() => {
+      if (bannerDraggingRef.current) return;
+
+      const next = (bannerIndex + 1) % BANNERS.length;
+
+      bannerListRef.current?.scrollToOffset({
+        offset: next * bannerPageWidth,
+        animated: true,
+      });
+    }, BANNER_AUTOPLAY_MS);
+
+    return () => clearTimeout(timer);
+  }, [bannerIndex, bannerPageWidth, bannerResumeKey]);
 
   const renderCategory = ({ item }: ListRenderItemInfo<HomeCategory>) => (
     <CategoryItem
@@ -298,12 +349,7 @@ export function Home() {
   );
 
   const renderBanner = ({ item }: ListRenderItemInfo<HomeBanner>) => (
-    <PromoBanner
-      item={item}
-      width={contentWidth}
-      total={BANNERS.length}
-      activeIndex={bannerIndex}
-    />
+    <PromoBanner item={item} width={contentWidth} />
   );
 
   function handleOpenStore(store: Store) {
@@ -335,6 +381,13 @@ export function Home() {
           scrollEventThrottle={16}
           onScroll={onScroll}
           keyboardShouldPersistTaps="handled"
+          refreshControl={
+            <AppRefreshControl
+              refreshing={refreshing}
+              onRefresh={onRefresh}
+              progressViewOffset={SEARCH_AREA_HEIGHT}
+            />
+          }
         >
           <FlatList
             data={CATEGORIES}
@@ -349,16 +402,26 @@ export function Home() {
 
           <View style={styles.banner_section}>
             <FlatList
+              ref={bannerListRef}
               data={BANNERS}
               keyExtractor={(item) => item.id}
               renderItem={renderBanner}
-              extraData={bannerIndex}
               horizontal
               pagingEnabled
               showsHorizontalScrollIndicator={false}
               scrollEventThrottle={16}
               onScroll={handleBannerScroll}
-              style={styles.horizontal_list}
+              onScrollBeginDrag={handleBannerDragStart}
+              onScrollEndDrag={handleBannerDragEnd}
+              onTouchStart={handleBannerDragStart}
+              onTouchEnd={handleBannerDragEnd}
+              style={[styles.horizontal_list, { width: bannerPageWidth }]}
+            />
+
+            <BannerDots
+              total={BANNERS.length}
+              activeIndex={bannerIndex}
+              width={contentWidth}
             />
           </View>
 

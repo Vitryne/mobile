@@ -1,5 +1,7 @@
 import type { CustomerStackParamList } from "@/Customer/Types/navigation";
+import { AppRefreshControl } from "@/Shared/Components/AppRefreshControl";
 import { ScreenHeader } from "@/Shared/Components/ScreenHeader";
+import { useRefresh } from "@/Shared/Hooks/useRefresh";
 import { colors, commonStyles } from "@/Shared/Styles/commonStyles";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
@@ -26,7 +28,11 @@ export function Cart() {
     useNavigation<NativeStackNavigationProp<CustomerStackParamList>>();
   const cart = useCart();
   useRestoreDefaultAddressOnLeave();
-  const { selectedAddress } = useAddresses();
+  const { selectedAddress, refresh: refreshAddresses } = useAddresses();
+
+  const { refreshing, onRefresh } = useRefresh(() =>
+    Promise.all([cart.refresh(), refreshAddresses()]),
+  );
 
   const addressLabel = selectedAddress
     ? [selectedAddress.street, selectedAddress.number]
@@ -83,6 +89,9 @@ export function Cart() {
         <ScrollView
           contentContainerStyle={commonStyles.scroll_content}
           showsVerticalScrollIndicator={false}
+          refreshControl={
+            <AppRefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+          }
         >
           <View style={styles.address_banner}>
             <Ionicons

@@ -1,7 +1,9 @@
 import { useAddresses } from "@/Customer/Hooks/useAddresses";
 import type { ClientAddress } from "@/Customer/Types/address";
 import type { CustomerStackParamList } from "@/Customer/Types/navigation";
+import { AppRefreshControl } from "@/Shared/Components/AppRefreshControl";
 import { ScreenHeader } from "@/Shared/Components/ScreenHeader";
+import { useRefresh } from "@/Shared/Hooks/useRefresh";
 import { colors } from "@/Shared/Styles/commonStyles";
 import { Feather } from "@expo/vector-icons";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
@@ -28,8 +30,11 @@ export function AddressList({ navigation, route }: Props) {
     error,
     selectingId,
     reload,
+    refresh,
     chooseForOrder,
   } = useAddresses();
+
+  const { refreshing, onRefresh } = useRefresh(refresh);
 
   function handleAdd() {
     navigation.navigate("AddressForm");
@@ -78,6 +83,9 @@ export function AddressList({ navigation, route }: Props) {
     return (
       <FlatList
         data={addresses}
+        refreshControl={
+          <AppRefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        }
         keyExtractor={(item) => String(item.id)}
         renderItem={({ item }) => (
           <AddressCard

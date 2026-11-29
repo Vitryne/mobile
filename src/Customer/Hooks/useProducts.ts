@@ -49,10 +49,25 @@ export function useProducts() {
     setReloadKey((previous) => previous + 1);
   }
 
+  // Busca todas as páginas de novo a partir da 0 e substitui a lista, sem ligar o carregamento
+  async function refresh() {
+    try {
+      const data = await fetchProducts();
+
+      setProducts(data);
+      setErrorMessage(null);
+    } catch (error) {
+      if (products.length === 0) {
+        setErrorMessage(getProductsErrorMessage(error));
+      }
+    }
+  }
+
   return {
     products,
     isLoading,
     errorMessage,
     reload,
+    refresh,
   };
 }

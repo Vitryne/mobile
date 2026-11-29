@@ -3,6 +3,8 @@ import { useStoreProducts } from "@/Customer/Hooks/useStoreProducts";
 import { useStoreProfile } from "@/Customer/Hooks/useStoreProfile";
 import type { CustomerStackParamList } from "@/Customer/Types/navigation";
 import type { StoreProfileTab } from "@/Customer/Types/storeProfile";
+import { AppRefreshControl } from "@/Shared/Components/AppRefreshControl";
+import { useRefresh } from "@/Shared/Hooks/useRefresh";
 import { colors, commonStyles } from "@/Shared/Styles/commonStyles";
 import {
   useNavigation,
@@ -38,6 +40,7 @@ export function StoreProfile() {
     error,
     notFound,
     reload,
+    refresh: refreshStore,
     initials,
     deliveryRadiusText,
     preparationText,
@@ -53,9 +56,14 @@ export function StoreProfile() {
     loading: isLoadingProducts,
     error: productsError,
     reload: reloadProducts,
+    refresh: refreshProducts,
   } = useStoreProducts(storeId);
 
   const { cartCount } = useCartCount();
+
+  const { refreshing, onRefresh } = useRefresh(() =>
+    Promise.all([refreshStore(), refreshProducts()]),
+  );
 
   const [activeTab, setActiveTab] = useState<StoreProfileTab>("products");
   const [favorites, setFavorites] = useState<Record<number, boolean>>({});
@@ -118,6 +126,9 @@ export function StoreProfile() {
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scroll_content}
+        refreshControl={
+          <AppRefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        }
       >
         <StoreHeader
           store={store}

@@ -1,3 +1,5 @@
+import { AppRefreshControl } from "@/Shared/Components/AppRefreshControl";
+import { useRefresh } from "@/Shared/Hooks/useRefresh";
 import { colors, commonStyles } from "@/Shared/Styles/commonStyles";
 import {
   ActivityIndicator,
@@ -33,6 +35,7 @@ export function Product() {
     cartCount,
     isAddingToCart,
     handleReload,
+    handleRefresh,
     handleBack,
     handleToggleFavorite,
     handleGoToStore,
@@ -41,6 +44,8 @@ export function Product() {
     handleOpenDelivery,
     handleAddToCart,
   } = useProduct();
+
+  const { refreshing, onRefresh } = useRefresh(handleRefresh);
 
   if (isLoading) {
     return (
@@ -83,7 +88,12 @@ export function Product() {
         onGoToCart={handleGoToCart}
       />
 
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <AppRefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        }
+      >
         <ProductGallery
           images={images}
           selectedIndex={selectedImage}
