@@ -1,11 +1,18 @@
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useState } from "react";
-import { ActivityIndicator, Alert, Pressable, Text, View } from "react-native";
+import {
+  ActivityIndicator,
+  Alert,
+  Pressable,
+  ScrollView,
+  Text,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { ScreenHeader } from "../../../../Shared/Components/ScreenHeader";
 import { colors } from "../../../../Shared/Styles/commonStyles";
-import { useCheckout } from "../../../Hooks/useCheckout";
+import { getConfirmedParams, useCheckout } from "../../../Hooks/useCheckout";
 import { useCheckoutReview } from "../../../Hooks/useCheckoutReview";
 import type { CustomerStackParamList } from "../../../Types/navigation";
 import type { PaymentMethod } from "../../../Types/payment";
@@ -53,10 +60,7 @@ export function Payment() {
     const result = await confirmOrder(reviewToken, "CREDIT_CARD");
 
     if (result.ok) {
-      navigation.replace("OrderConfirmed", {
-        protocol: result.order.protocol,
-        total: result.order.total,
-      });
+      navigation.replace("OrderConfirmed", getConfirmedParams(result.orders));
       return;
     }
 
@@ -110,33 +114,34 @@ export function Payment() {
   }
 
   return (
-    <SafeAreaView style={styles.screen} edges={["bottom", "left", "right"]}>
+    <SafeAreaView style={styles.screen} edges={["left", "right"]}>
       <ScreenHeader title="Pagamento" onBack={handleBack} />
 
-      <View style={styles.content}>
-        <DeliveryAddress
-          address={review.address}
-          onChange={handleChangeAddress}
-        />
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.top_section}>
+          <DeliveryAddress
+            address={review.address}
+            onChange={handleChangeAddress}
+          />
 
-        <CheckoutIssues issues={review.issues} />
+          <CheckoutIssues issues={review.issues} />
 
-        <View style={styles.flexSections}>
-          <View style={styles.paymentArea}>
-            <PaymentMethods selected={method} onSelect={handleSelectMethod} />
-          </View>
-
-          <View style={styles.summaryArea}>
-            <OrderSummary
-              items={review.items}
-              subtotal={review.subtotal}
-              delivery={review.shipping}
-              total={review.total}
-              onCoupon={handleAddCoupon}
-            />
-          </View>
+          <PaymentMethods selected={method} onSelect={handleSelectMethod} />
         </View>
-      </View>
+
+        <OrderSummary
+          items={review.items}
+          stores={review.stores}
+          subtotal={review.subtotal}
+          delivery={review.shipping}
+          total={review.total}
+          onCoupon={handleAddCoupon}
+        />
+      </ScrollView>
 
       <PaymentFooter
         onConfirm={handleConfirm}

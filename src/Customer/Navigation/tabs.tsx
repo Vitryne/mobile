@@ -2,6 +2,7 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { TabBarButton } from "@/Customer/Components/TabBarButton";
 import { TabBarIcon, TabBarLabel } from "@/Customer/Components/TabBarIcon";
 import {
   getTabBarHeight,
@@ -40,6 +41,7 @@ export function MainTabs() {
         ],
         tabBarItemStyle: styles.tab_item,
         tabBarIconStyle: styles.tab_icon,
+        tabBarButton: TabBarButton,
       }}
     >
       <Tab.Screen

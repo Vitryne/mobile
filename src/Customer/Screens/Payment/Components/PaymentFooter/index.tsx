@@ -1,5 +1,5 @@
-import { View } from "react-native";
 import { PrimaryButton } from "../../../../../Shared/Components/PrimaryButton";
+import { ScreenFooter } from "../../../../../Shared/Components/ScreenFooter";
 import type { PaymentFooterProps } from "../../../..//Types/payment";
 import { styles } from "./styles";
 
@@ -9,7 +9,7 @@ export default function PaymentFooter({
   disabled = false,
 }: PaymentFooterProps) {
   return (
-    <View style={styles.container}>
+    <ScreenFooter style={styles.container}>
       <PrimaryButton
         label="Confirmar compra"
         onPress={onConfirm}
@@ -17,6 +17,6 @@ export default function PaymentFooter({
         disabled={disabled}
         icon="check"
       />
-    </View>
+    </ScreenFooter>
   );
 }

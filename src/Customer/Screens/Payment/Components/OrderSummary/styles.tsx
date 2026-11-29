@@ -1,10 +1,8 @@
 import { StyleSheet } from "react-native";
-import { colors } from "../../../../../Shared/Styles/commonStyles";
+import { colors, spacing } from "../../../../../Shared/Styles/commonStyles";
 
 export const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    minHeight: 0,
     gap: 9,
   },
   headingRow: {
@@ -28,12 +26,20 @@ export const styles = StyleSheet.create({
     borderColor: "#E9E5ED",
     borderWidth: 1,
     overflow: "hidden",
-    flex: 1,
-    minHeight: 0,
   },
-  products: {
+  store_row: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.xs + 2,
+    paddingHorizontal: 11,
+    paddingTop: spacing.sm + 2,
+    paddingBottom: spacing.xs,
+  },
+  store_name: {
     flex: 1,
-    minHeight: 0,
+    fontSize: 11,
+    fontWeight: "700",
+    color: colors.primary,
   },
   item: {
     minHeight: 64,
@@ -119,5 +125,4 @@ export const styles = StyleSheet.create({
     fontWeight: "700",
     color: colors.text,
   },
-  productContent: {},
 });

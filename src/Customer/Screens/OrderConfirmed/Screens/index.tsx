@@ -23,7 +23,9 @@ export function OrderConfirmed() {
   const navigation = useNavigation<Navigation>();
   const route = useRoute<ConfirmedRoute>();
 
-  const { protocol, total } = route.params;
+  const { protocol, total, orderCount } = route.params;
+
+  const isMultiple = orderCount > 1;
 
   function handleTrackOrder() {
     navigation.navigate("MainTabs", { screen: "Orders" });
@@ -42,14 +44,21 @@ export function OrderConfirmed() {
           </View>
         </View>
 
-        <Text style={styles.title}>Pedido confirmado!</Text>
-
-        <Text style={styles.description}>
-          Pagamento aprovado. A loja vai confirmar e preparar seu pedido em até
-          30 minutos.
+        <Text style={styles.title}>
+          {isMultiple ? "Pedidos confirmados!" : "Pedido confirmado!"}
         </Text>
 
-        <ConfirmedSummary protocol={protocol} total={total} />
+        <Text style={styles.description}>
+          {isMultiple
+            ? `Pagamento aprovado. Sua compra virou ${orderCount} pedidos, um por loja, e cada loja vai confirmar e preparar o seu em até 30 minutos.`
+            : "Pagamento aprovado. A loja vai confirmar e preparar seu pedido em até 30 minutos."}
+        </Text>
+
+        <ConfirmedSummary
+          protocol={protocol}
+          total={total}
+          orderCount={orderCount}
+        />
 
         <View style={styles.actions}>
           <PrimaryButton

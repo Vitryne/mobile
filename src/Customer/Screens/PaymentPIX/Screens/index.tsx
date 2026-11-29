@@ -12,7 +12,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { ScreenHeader } from "../../../../Shared/Components/ScreenHeader";
 
 import { colors } from "../../../../Shared/Styles/commonStyles";
-import { useCheckout } from "../../../Hooks/useCheckout";
+import { getConfirmedParams, useCheckout } from "../../../Hooks/useCheckout";
 import type { CustomerStackParamList } from "../../../Types/navigation";
 
 import PixCopyCode from "../Components/PixCopyCode";
@@ -101,10 +101,7 @@ export function PaymentPIX() {
     const result = await confirmOrder(route.params.reviewToken, "PIX");
 
     if (result.ok) {
-      navigation.replace("OrderConfirmed", {
-        protocol: result.order.protocol,
-        total: result.order.total,
-      });
+      navigation.replace("OrderConfirmed", getConfirmedParams(result.orders));
       return;
     }
 

@@ -1,5 +1,3 @@
-import type { ImageSourcePropType } from "react-native";
-
 export type OrderStatus =
   | "pending"
   | "confirmed"
@@ -21,7 +19,7 @@ export type OrderCancellation = {
 export type OrderProduct = {
   id: string;
   name: string;
-  image: ImageSourcePropType;
+  photoUrl: string | null;
   size?: string;
   quantity?: number;
   price?: number;
@@ -31,13 +29,14 @@ export type OrderProduct = {
 export type Order = {
   id: string;
   protocol: string;
+  storeId: number | null;
   store: string;
+  storePhotoUrl: string | null;
   date: string;
   productName: string;
   itemCount: number;
   total: number;
   status: OrderStatus;
-  image: ImageSourcePropType;
   products: OrderProduct[];
   estimatedTime?: string;
   subtotal?: number;

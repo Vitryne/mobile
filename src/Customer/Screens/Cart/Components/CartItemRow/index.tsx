@@ -2,10 +2,9 @@ import type { CartItem } from "@/Customer/Types/cart";
 import { colors } from "@/Shared/Styles/commonStyles";
 import { formatPrice } from "@/Shared/Utils/formatPrice";
 import { Ionicons } from "@expo/vector-icons";
-import { Image, Text, TouchableOpacity, View } from "react-native";
+import { RemoteImage } from "@/Shared/Components/RemoteImage";
+import { Text, TouchableOpacity, View } from "react-native";
 import { styles } from "./styles";
-
-const FALLBACK_IMAGE = require("../../../../../../assets/Images/detail_1.jpg");
 
 type Props = {
   item: CartItem;
@@ -16,11 +15,7 @@ type Props = {
 export default function CartItemRow({ item, onIncrease, onDecrease }: Props) {
   return (
     <View style={styles.container}>
-      <Image
-        source={item.photoUrl ? { uri: item.photoUrl } : FALLBACK_IMAGE}
-        style={styles.image}
-        resizeMode="cover"
-      />
+      <RemoteImage uri={item.photoUrl} style={styles.image} />
 
       <View style={styles.info}>
         <View>

@@ -1,4 +1,5 @@
-import { Image, Text, View } from "react-native";
+import { Text, View } from "react-native";
+import { RemoteImage } from "../../../../../Shared/Components/RemoteImage";
 import { formatPrice } from "../../../../../Shared/Utils/formatPrice";
 import type { OrderDetailsProductsProps } from "../../../../Types/orderDetails";
 import { styles } from "./styles";
@@ -13,11 +14,7 @@ export default function OrderDetailsProducts({
       <View style={styles.list}>
         {products.map((product, index) => (
           <View key={`${product.id}-${index}`} style={styles.product_row}>
-            <Image
-              source={product.image}
-              style={styles.product_image}
-              resizeMode="cover"
-            />
+            <RemoteImage uri={product.photoUrl} style={styles.product_image} />
 
             <View style={styles.product_info}>
               <Text style={styles.product_name} numberOfLines={2}>

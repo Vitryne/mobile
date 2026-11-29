@@ -7,6 +7,11 @@
     "icon": "./assets/Images/logo.svg",
     "scheme": "vitrynemobile",
     "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/Images/splash-logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#7E22BC"
+    },
     "ios": {
       "icon": "./assets/expo.icon"
     },
@@ -28,11 +33,10 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "android": {
-            "image": "./assets/images/splash-icon.png",
-            "imageWidth": 76
-          }
+          "backgroundColor": "#7E22BC",
+          "image": "./assets/Images/splash-logo.png",
+          "imageWidth": 260,
+          "resizeMode": "contain"
         }
       ],
       "expo-image",

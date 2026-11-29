@@ -6,16 +6,6 @@ import {
 } from "../../../../../Shared/Styles/commonStyles";
 
 export const styles = StyleSheet.create({
-  overlay: {
-    flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.32)",
-  },
-
-  backdrop: {
-    ...StyleSheet.absoluteFill,
-  },
-
   container: {
     width: "100%",
     minHeight: 350,

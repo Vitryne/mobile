@@ -66,10 +66,6 @@ export const styles = StyleSheet.create({
     marginTop: spacing.md,
     lineHeight: 18,
   },
-  backdrop: {
-    flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.4)",
-  },
   sheet: {
     maxHeight: "60%",
     backgroundColor: colors.card,

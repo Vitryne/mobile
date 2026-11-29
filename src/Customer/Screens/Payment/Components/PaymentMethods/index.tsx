@@ -1,6 +1,6 @@
 import { Feather } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import PixIcon from "../../../../../../assets/Images/pix.svg";
 import { colors } from "../../../../../Shared/Styles/commonStyles";
 import type { PaymentMethodsProps } from "../../../../Types/payment";
@@ -38,12 +38,7 @@ export default function PaymentMethods({
   return (
     <View style={styles.container}>
       <Text style={styles.heading}>Forma de pagamento</Text>
-      <ScrollView
-        nestedScrollEnabled
-        style={styles.list}
-        contentContainerStyle={styles.listContent}
-        showsVerticalScrollIndicator={false}
-      >
+      <View style={styles.list}>
         <Pressable
           onPress={() => onSelect("pix")}
           accessibilityRole="radio"
@@ -97,7 +92,7 @@ export default function PaymentMethods({
           </View>
           <Radio selected={selected === "newCard"} />
         </Pressable>
-      </ScrollView>
+      </View>
     </View>
   );
 }

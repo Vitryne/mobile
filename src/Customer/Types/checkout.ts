@@ -24,6 +24,8 @@ export type CheckoutReviewItemDTO = {
   cartItemId?: number;
   stockId?: number;
   productId?: number;
+  storeId?: number;
+  storeName?: string;
   productName?: string;
   photoUrl?: string | null;
   size?: string;
@@ -35,11 +37,22 @@ export type CheckoutReviewItemDTO = {
   status?: CheckoutItemStatus;
 };
 
+export type CheckoutReviewStoreDTO = {
+  storeId?: number;
+  storeName?: string;
+  storePhotoUrl?: string | null;
+  cartItemIds?: number[];
+  itemsSubtotal?: number;
+  shippingAmount?: number;
+  totalAmount?: number;
+};
+
 export type CheckoutReviewDTO = {
   reviewToken?: string | null;
   canConfirm?: boolean;
   storeId?: number;
   storeName?: string;
+  stores?: CheckoutReviewStoreDTO[];
   deliveryAddressId?: number | null;
   deliveryAddress?: OrderDeliveryAddressDTO | null;
   items?: CheckoutReviewItemDTO[];
@@ -52,6 +65,7 @@ export type CheckoutReviewDTO = {
 export type CheckoutResponseDTO = {
   payment?: OrderPaymentDTO;
   order?: OrderDTO | null;
+  orders?: OrderDTO[];
 };
 
 export type CheckoutReviewItem = {
@@ -62,6 +76,15 @@ export type CheckoutReviewItem = {
   subtotal: number;
   photoUrl: string | null;
   status: CheckoutItemStatus;
+  storeId: number | null;
+  storeName: string;
+};
+
+export type CheckoutReviewStore = {
+  id: number;
+  name: string;
+  items: CheckoutReviewItem[];
+  shipping: number;
 };
 
 export type CheckoutIssue = {
@@ -75,6 +98,7 @@ export type CheckoutReview = {
   storeName: string;
   address?: string;
   items: CheckoutReviewItem[];
+  stores: CheckoutReviewStore[];
   subtotal: number;
   shipping: number;
   total: number;

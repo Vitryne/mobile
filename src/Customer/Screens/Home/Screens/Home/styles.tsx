@@ -7,6 +7,8 @@ import {
 } from "../../../../../Shared/Styles/commonStyles";
 
 export const SCREEN_PADDING = 22;
+
+const SHADOW_SPACE = spacing.sm + spacing.xs;
 export const PRODUCT_GAP = 12;
 export const BANNER_GAP = 12;
 
@@ -205,8 +207,13 @@ export const styles = StyleSheet.create({
     color: colors.primary,
   },
 
+  store_list: {
+    marginVertical: -SHADOW_SPACE,
+  },
+
   store_list_content: {
     paddingHorizontal: SCREEN_PADDING,
+    paddingVertical: SHADOW_SPACE,
     gap: spacing.md,
   },
 

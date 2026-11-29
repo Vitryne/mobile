@@ -9,6 +9,7 @@ import {
   View,
 } from "react-native";
 import { useProduct } from "../../../Hooks/useProduct";
+import { CartFeedbackSheet } from "../Components/CartFeedbackSheet";
 import { ProductDelivery } from "../Components/ProductDelivery";
 import { ProductDescription } from "../Components/ProductDescription";
 import { ProductFooter } from "../Components/ProductFooter";
@@ -40,6 +41,8 @@ export function Product() {
     handleToggleFavorite,
     handleGoToStore,
     handleGoToCart,
+    cartFeedback,
+    handleCloseCartFeedback,
     handleOpenSizeTable,
     handleOpenDelivery,
     handleAddToCart,
@@ -132,6 +135,12 @@ export function Product() {
         isAdding={isAddingToCart}
         onToggleFavorite={handleToggleFavorite}
         onAddToCart={handleAddToCart}
+      />
+
+      <CartFeedbackSheet
+        feedback={cartFeedback}
+        onClose={handleCloseCartFeedback}
+        onGoToCart={handleGoToCart}
       />
     </View>
   );

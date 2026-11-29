@@ -1,7 +1,6 @@
 import { Feather } from "@expo/vector-icons";
 import { useMemo, useState } from "react";
 import {
-  Image,
   Modal,
   Pressable,
   ScrollView,
@@ -12,6 +11,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { BackButton } from "../../../Shared/Components/BackButton";
+import { RemoteImage } from "../../../Shared/Components/RemoteImage";
 import { colors } from "../../../Shared/Styles/commonStyles";
 import {
   getActiveProducts,
@@ -298,17 +298,10 @@ export default function CatalogSearch({
                     onPress={() => handleOpenProduct(product.id)}
                     accessibilityRole="button"
                   >
-                    {product.photoUrls[0] ? (
-                      <Image
-                        source={{
-                          uri: product.photoUrls[0],
-                        }}
-                        style={styles.product_image}
-                        resizeMode="cover"
-                      />
-                    ) : (
-                      <View style={styles.product_image} />
-                    )}
+                    <RemoteImage
+                      uri={product.photoUrls[0]}
+                      style={styles.product_image}
+                    />
 
                     <View style={styles.row_content}>
                       <Text style={styles.row_title} numberOfLines={2}>

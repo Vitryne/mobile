@@ -5,6 +5,7 @@ import { useCartCount } from "@/Customer/Hooks/useCartCount";
 import { useStoreProfile } from "@/Customer/Hooks/useStoreProfile";
 import type { CustomerStackParamList } from "@/Customer/Types/navigation";
 import type {
+  CartFeedback,
   Product,
   ProductData,
   ProductReview,
@@ -20,7 +21,7 @@ import {
 } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useEffect, useRef, useState } from "react";
-import { Alert, type ImageSourcePropType } from "react-native";
+import type { ImageSourcePropType } from "react-native";
 
 const LOW_STOCK_LIMIT = 3;
 const INSTALLMENTS = 6;
@@ -120,6 +121,7 @@ export function useProduct() {
 
   const { cartCount, setCartCount } = useCartCount();
   const [isAddingToCart, setIsAddingToCart] = useState(false);
+  const [cartFeedback, setCartFeedback] = useState<CartFeedback | null>(null);
 
   // Evita adicionar duas vezes com toques rápidos
   const isAddingRef = useRef(false);
@@ -228,7 +230,12 @@ export function useProduct() {
   }
 
   function handleGoToCart() {
+    setCartFeedback(null);
     navigation.navigate("Cart");
+  }
+
+  function handleCloseCartFeedback() {
+    setCartFeedback(null);
   }
 
   function handleOpenSizeTable() {
@@ -243,7 +250,11 @@ export function useProduct() {
     if (isAddingRef.current) return;
 
     if (!selectedStock || !selectedStock.available) {
-      Alert.alert("Sacola", "Escolha um tamanho disponível.");
+      setCartFeedback({
+        type: "error",
+        title: "Escolha um tamanho",
+        message: "Selecione um tamanho disponível para adicionar à sacola.",
+      });
       return;
     }
 
@@ -253,20 +264,26 @@ export function useProduct() {
     try {
       const cart = await addCartItem(selectedStock.id, 1);
 
-      setCartCount(cart.items.reduce((sum, item) => sum + item.quantity, 0));
-      Alert.alert(
-        "Adicionado à sacola",
-        `${product?.name ?? "Produto"} · tamanho ${selectedStock.label}`,
-        [
-          { text: "Continuar comprando", style: "cancel" },
-          { text: "Ver sacola", onPress: handleGoToCart },
-        ],
-      );
+      const count = cart.items.reduce((sum, item) => sum + item.quantity, 0);
+
+      setCartCount(count);
+      setCartFeedback({
+        type: "added",
+        name: product?.name ?? "Produto",
+        size: selectedStock.label,
+        price: product?.finalPrice ?? 0,
+        photoUrl: product?.photoUrls[0] ?? null,
+        cartCount: count,
+      });
     } catch (error) {
-      Alert.alert(
-        "Sacola",
-        getCartErrorMessage(error, "Não foi possível adicionar à sacola."),
-      );
+      setCartFeedback({
+        type: "error",
+        title: "Não foi possível adicionar",
+        message: getCartErrorMessage(
+          error,
+          "Não foi possível adicionar à sacola.",
+        ),
+      });
     } finally {
       isAddingRef.current = false;
       setIsAddingToCart(false);
@@ -292,6 +309,8 @@ export function useProduct() {
     handleToggleFavorite,
     handleGoToStore,
     handleGoToCart,
+    cartFeedback,
+    handleCloseCartFeedback,
     handleOpenSizeTable,
     handleOpenDelivery,
     handleAddToCart,

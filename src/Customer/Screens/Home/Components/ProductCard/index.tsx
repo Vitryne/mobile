@@ -1,14 +1,13 @@
 import { Ionicons } from "@expo/vector-icons";
 import {
-  Image,
   Pressable,
   Text,
   View,
-  type ImageSourcePropType,
   type StyleProp,
   type ViewStyle,
 } from "react-native";
 
+import { RemoteImage } from "../../../../../Shared/Components/RemoteImage";
 import { colors } from "../../../../../Shared/Styles/commonStyles";
 import { formatPrice } from "../../../../../Shared/Utils/formatPrice";
 import { styles } from "./styles";
@@ -19,7 +18,7 @@ export type ProductCardProps = {
   price: number;
   oldPrice?: number;
   discount?: number;
-  image?: ImageSourcePropType;
+  imageUrl?: string | null;
   favorite: boolean;
   onToggleFavorite: () => void;
   onPress?: () => void;
@@ -32,7 +31,7 @@ export function ProductCard({
   price,
   oldPrice,
   discount,
-  image,
+  imageUrl,
   favorite,
   onToggleFavorite,
   onPress,
@@ -46,9 +45,7 @@ export function ProductCard({
       accessibilityLabel={name}
     >
       <View style={styles.image_container}>
-        {image && (
-          <Image source={image} style={styles.image} resizeMode="cover" />
-        )}
+        <RemoteImage uri={imageUrl} style={styles.image} iconSize={32} />
 
         <View style={styles.image_actions}>
           {discount ? (

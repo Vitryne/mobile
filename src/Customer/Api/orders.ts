@@ -9,9 +9,6 @@ import type {
 } from "@/Customer/Types/orders";
 import { api } from "@/Shared/Api/apiConfig";
 
-// Usada quando o item do pedido não traz foto
-const DEFAULT_IMAGE = require("../../../assets/Images/detail_1.jpg");
-
 const ORDER_STATUS_MAP: Record<OrderStatusDTO, OrderStatus> = {
   AWAITING_ACCEPTANCE: "pending",
   CONFIRMED: "confirmed",
@@ -123,7 +120,7 @@ function mapOrder(dto: OrderDTO): Order {
   const products = (dto.items ?? []).map((item, index) => ({
     id: String(item.id ?? index),
     name: item.productName ?? "",
-    image: item.photoUrl ? { uri: item.photoUrl } : DEFAULT_IMAGE,
+    photoUrl: item.photoUrl || null,
     size: item.size,
     quantity: item.quantity ?? 0,
     price: item.unitPrice ?? 0,
@@ -133,13 +130,14 @@ function mapOrder(dto: OrderDTO): Order {
   return {
     id: String(dto.id ?? ""),
     protocol: `#${dto.id ?? ""}`,
+    storeId: dto.storeId ?? null,
     store: storeName,
+    storePhotoUrl: null,
     date: formatOrderDate(dto.createdAt),
     productName: products[0]?.name ?? "",
     itemCount: products.reduce((sum, product) => sum + product.quantity, 0),
     total: dto.totalAmount ?? 0,
     status: mapOrderStatus(dto.status),
-    image: products[0]?.image ?? DEFAULT_IMAGE,
     products,
     subtotal: dto.itemsSubtotal ?? 0,
     deliveryFee: dto.shippingAmount ?? 0,

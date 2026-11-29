@@ -1,4 +1,8 @@
-import type { CheckoutIssue, CheckoutReviewItem } from "./checkout";
+import type {
+  CheckoutIssue,
+  CheckoutReviewItem,
+  CheckoutReviewStore,
+} from "./checkout";
 
 export type PaymentMethod = "pix" | "savedCard" | "newCard";
 
@@ -20,6 +24,7 @@ export type PaymentMethodsProps = {
 
 export type OrderSummaryProps = {
   items: CheckoutReviewItem[];
+  stores: CheckoutReviewStore[];
   subtotal: number;
   delivery: number;
   total: number;
