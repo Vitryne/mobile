@@ -20,7 +20,9 @@ import CatalogSearch from "../../../../../Customer/Components/CatalogSearch";
 import { useRevealOnScrollUp } from "../../../../../Customer/Hooks/useRevealOnScrollUp";
 import { colors } from "../../../../../Shared/Styles/commonStyles";
 
+import { AppRefreshControl } from "../../../../../Shared/Components/AppRefreshControl";
 import { BackButton } from "../../../../../Shared/Components/BackButton";
+import { useRefresh } from "../../../../../Shared/Hooks/useRefresh";
 import { ScreenTitle } from "../../../../../Shared/Components/ScreenTitle";
 import { useProducts } from "../../../../Hooks/useProducts";
 import type {
@@ -121,7 +123,9 @@ export function Category() {
 
   const { width } = useWindowDimensions();
 
-  const { products, isLoading, errorMessage, reload } = useProducts();
+  const { products, isLoading, errorMessage, reload, refresh } = useProducts();
+
+  const { refreshing, onRefresh } = useRefresh(refresh);
 
   const [searchVisible, setSearchVisible] = useState(false);
 
@@ -249,6 +253,9 @@ export function Category() {
           scrollEventThrottle={16}
           onScroll={onScroll}
           keyboardShouldPersistTaps="handled"
+          refreshControl={
+            <AppRefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+          }
         >
           <FlatList
             data={FILTERS}

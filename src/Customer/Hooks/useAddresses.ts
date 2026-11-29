@@ -92,6 +92,11 @@ export function useAddresses() {
     return loadAddresses(() => true);
   }
 
+  // Mesma busca do reload, sem ligar o carregamento (a lista fica na tela)
+  function refresh() {
+    return loadAddresses(() => true);
+  }
+
   async function select(id: number) {
     if (selectingId !== null) return;
 
@@ -152,6 +157,7 @@ export function useAddresses() {
     error,
     selectingId,
     reload,
+    refresh,
     select,
     chooseForOrder,
   };

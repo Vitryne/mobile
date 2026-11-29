@@ -54,10 +54,14 @@ async function getStores(page: number, size: number): Promise<StoresPage> {
 /**
  * Loja pelo id; null quando não está entre as lojas ativas.
  * Temporário: percorre GET /stores até achar a loja, até o back criar
- * GET /stores/{id}. O resultado fica em cache para não repetir a busca.
+ * GET /stores/{id}. O resultado fica em cache para não repetir a busca;
+ * `force` ignora o cache (pull-to-refresh).
  */
-async function getStoreById(id: number): Promise<Store | null> {
-  const cached = storeCache.get(id);
+async function getStoreById(
+  id: number,
+  options: { force?: boolean } = {},
+): Promise<Store | null> {
+  const cached = options.force ? undefined : storeCache.get(id);
   if (cached) return cached;
 
   let page = 0;

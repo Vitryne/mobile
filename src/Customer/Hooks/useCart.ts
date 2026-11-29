@@ -120,6 +120,26 @@ export function useCart() {
     loadCart(() => true);
   }
 
+  // Atualiza sem ligar o carregamento; com itens na tela, o erro vira o aviso de atualização
+  async function refresh() {
+    try {
+      const data = await fetchCart();
+
+      setCart(data);
+      setLoadError(null);
+    } catch (error) {
+      if (cart.items.length === 0) {
+        setLoadError(
+          getCartErrorMessage(error, "Não foi possível carregar a sacola."),
+        );
+      } else {
+        setUpdateError(
+          getCartErrorMessage(error, "Não foi possível atualizar a sacola."),
+        );
+      }
+    }
+  }
+
   const itemCount = cart.items.reduce((sum, item) => sum + item.quantity, 0);
   const isEmpty = cart.items.length === 0;
 
@@ -145,5 +165,6 @@ export function useCart() {
     cancelRemove,
     clearAll,
     reload,
+    refresh,
   };
 }

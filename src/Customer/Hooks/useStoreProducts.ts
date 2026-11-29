@@ -74,6 +74,20 @@ export function useStoreProducts(storeId: number) {
     setReloadKey((previous) => previous + 1);
   }
 
+  // Atualiza sem ligar o carregamento; com produtos na tela, um erro não os substitui
+  async function refresh() {
+    try {
+      const data = await getStoreProducts(storeId);
+
+      setProducts(data);
+      setError(null);
+    } catch (refreshError) {
+      if (products.length === 0) {
+        setError(getStoreProductsErrorMessage(refreshError));
+      }
+    }
+  }
+
   return {
     products,
     categories,
@@ -83,5 +97,6 @@ export function useStoreProducts(storeId: number) {
     loading,
     error,
     reload,
+    refresh,
   };
 }

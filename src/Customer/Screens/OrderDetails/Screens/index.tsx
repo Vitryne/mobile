@@ -15,7 +15,9 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { AppRefreshControl } from "../../../../Shared/Components/AppRefreshControl";
 import { ScreenHeader } from "../../../../Shared/Components/ScreenHeader";
+import { useRefresh } from "../../../../Shared/Hooks/useRefresh";
 import { colors } from "../../../../Shared/Styles/commonStyles";
 import { useOrderDetails } from "../../../Hooks/useOrderDetails";
 import type { CustomerStackParamList } from "../../../Types/navigation";
@@ -39,9 +41,10 @@ export function OrderDetails() {
   const navigation = useNavigation<Navigation>();
   const route = useRoute<DetailsRoute>();
 
-  const { order, isLoading, notFound, loadError, reload } = useOrderDetails(
-    route.params.orderId,
-  );
+  const { order, isLoading, notFound, loadError, reload, refresh } =
+    useOrderDetails(route.params.orderId);
+
+  const { refreshing, onRefresh } = useRefresh(refresh);
 
   function handleBuyAgain() {
     navigation.navigate("MainTabs", { screen: "Home" });
@@ -122,6 +125,9 @@ export function OrderDetails() {
         style={styles.scroll}
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
+        refreshControl={
+          <AppRefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        }
       >
         <OrderDetailsStatus
           status={order.status}

@@ -55,5 +55,26 @@ export function useOrderDetails(orderId: string) {
     loadOrder(() => true);
   }
 
-  return { order, isLoading, notFound, loadError, reload };
+  // Atualiza sem ligar o carregamento; com o pedido na tela, um erro não o substitui
+  async function refresh() {
+    try {
+      const data = await fetchOrder(orderId);
+
+      setOrder(data);
+      setNotFound(false);
+      setLoadError(null);
+    } catch (error) {
+      if (order) return;
+
+      if (error instanceof ApiError && error.status === 404) {
+        setNotFound(true);
+      } else {
+        setLoadError(
+          getOrdersErrorMessage(error, "Não foi possível carregar o pedido."),
+        );
+      }
+    }
+  }
+
+  return { order, isLoading, notFound, loadError, reload, refresh };
 }

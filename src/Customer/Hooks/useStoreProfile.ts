@@ -114,6 +114,24 @@ export function useStoreProfile(
   const error = failure && failure.id === storeId ? failure.message : null;
   const isLoading = storeId != null && !isResolved && !error;
 
+  // Busca a loja de novo ignorando o cache; com a loja na tela, um erro não a substitui
+  async function refresh() {
+    if (storeId == null) return;
+
+    const id = storeId;
+
+    try {
+      const data = await getStoreById(id, { force: true });
+
+      setResult({ id, store: data });
+      setFailure(null);
+    } catch (refreshError) {
+      if (!store) {
+        setFailure({ id, message: getStoreErrorMessage(refreshError) });
+      }
+    }
+  }
+
   const details = store
     ? [
         store.mainCategory,
@@ -131,6 +149,7 @@ export function useStoreProfile(
     error,
     notFound: isResolved && !store,
     reload,
+    refresh,
     initials: store ? getInitials(store.name) : "",
     details,
     deliveryRadiusText:

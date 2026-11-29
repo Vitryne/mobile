@@ -62,6 +62,25 @@ export function useOrders() {
     loadOrders(() => true);
   }
 
+  // Atualiza sem ligar o carregamento; com pedidos na tela, um erro não os substitui
+  async function refresh() {
+    try {
+      const data = await fetchOrders();
+
+      setOrders(data);
+      setLoadError(null);
+    } catch (error) {
+      if (orders.length === 0) {
+        setLoadError(
+          getOrdersErrorMessage(
+            error,
+            "Não foi possível carregar seus pedidos.",
+          ),
+        );
+      }
+    }
+  }
+
   const activeOrders = orders.filter(
     (order) => order.status !== "delivered" && order.status !== "canceled",
   );
@@ -73,5 +92,6 @@ export function useOrders() {
     isLoading,
     loadError,
     reload,
+    refresh,
   };
 }

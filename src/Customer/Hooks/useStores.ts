@@ -93,6 +93,30 @@ export function useStores() {
     loadPage(0);
   }
 
+  // Volta para a página 0 e substitui as lojas, sem ligar o carregamento
+  async function refresh() {
+    if (isFetchingRef.current) return;
+
+    isFetchingRef.current = true;
+
+    try {
+      const result = await getStores(0, PAGE_SIZE);
+
+      if (!isMountedRef.current) return;
+
+      pageRef.current = result.page;
+      totalPagesRef.current = result.totalPages;
+      setStores(result.items);
+      setError(null);
+    } catch (refreshError) {
+      if (isMountedRef.current && stores.length === 0) {
+        setError(getStoresErrorMessage(refreshError));
+      }
+    } finally {
+      isFetchingRef.current = false;
+    }
+  }
+
   function loadMore() {
     if (pageRef.current + 1 < totalPagesRef.current) {
       loadPage(pageRef.current + 1);
@@ -104,6 +128,7 @@ export function useStores() {
     loading,
     error,
     reload,
+    refresh,
     loadMore,
   };
 }

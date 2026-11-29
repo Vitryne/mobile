@@ -194,6 +194,22 @@ export function useProduct() {
     setReloadKey((previous) => previous + 1);
   }
 
+  // Atualiza produto e loja sem ligar o carregamento; com o produto na tela, um erro não o substitui
+  async function refreshProduct() {
+    try {
+      const data = await fetchProduct(productId);
+
+      setProduct(data);
+      setErrorMessage(null);
+    } catch (error) {
+      if (!product) setErrorMessage(getProductErrorMessage(error));
+    }
+  }
+
+  async function handleRefresh() {
+    await Promise.all([refreshProduct(), storeProfile.refresh()]);
+  }
+
   function handleBack() {
     navigation.goBack();
   }
@@ -271,6 +287,7 @@ export function useProduct() {
     cartCount,
     isAddingToCart,
     handleReload,
+    handleRefresh,
     handleBack,
     handleToggleFavorite,
     handleGoToStore,
