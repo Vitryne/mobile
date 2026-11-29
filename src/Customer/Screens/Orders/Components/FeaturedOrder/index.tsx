@@ -1,5 +1,6 @@
 import { Feather } from "@expo/vector-icons";
-import { Image, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
+import { RemoteImage } from "../../../../../Shared/Components/RemoteImage";
 import { colors } from "../../../../../Shared/Styles/commonStyles";
 import type { FeaturedOrderProps, OrderStatus } from "../../../../Types/orders";
 import { styles } from "./styles";
@@ -160,14 +161,14 @@ export default function FeaturedOrder({
           <View style={styles.products_preview}>
             <View style={styles.product_images}>
               {order.products.slice(0, 3).map((product, index) => (
-                <Image
+                <RemoteImage
                   key={`${product.id}-${index}`}
-                  source={product.image}
+                  uri={product.photoUrl}
                   style={[
                     styles.product_image,
                     index > 0 && styles.product_image_overlap,
                   ]}
-                  resizeMode="cover"
+                  iconSize={12}
                 />
               ))}
             </View>

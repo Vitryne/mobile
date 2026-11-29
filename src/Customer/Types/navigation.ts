@@ -41,6 +41,7 @@ export type CustomerStackParamList = {
   OrderConfirmed: {
     protocol: string;
     total: number;
+    orderCount: number;
   };
 
   OrderDetails: {

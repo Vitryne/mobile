@@ -6,6 +6,8 @@ import {
   spacing,
 } from "../../../../Shared/Styles/commonStyles";
 
+const SHADOW_SPACE = spacing.sm + spacing.xs;
+
 export const styles = StyleSheet.create({
   screen: {
     ...commonStyles.screen,
@@ -73,8 +75,13 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
   },
 
+  carousel_list: {
+    marginVertical: -SHADOW_SPACE,
+  },
+
   carousel_content: {
     paddingHorizontal: 18,
+    paddingVertical: SHADOW_SPACE,
     gap: 12,
   },
 

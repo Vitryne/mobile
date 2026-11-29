@@ -3,8 +3,6 @@ import { colors } from "../../../../../Shared/Styles/commonStyles";
 
 export const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    minHeight: 0,
     gap: 10,
   },
   heading: {
@@ -13,10 +11,6 @@ export const styles = StyleSheet.create({
     color: colors.text,
   },
   list: {
-    flex: 1,
-    minHeight: 0,
-  },
-  listContent: {
     gap: 8,
     padding: 1,
   },

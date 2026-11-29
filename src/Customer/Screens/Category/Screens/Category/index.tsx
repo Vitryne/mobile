@@ -405,13 +405,7 @@ export function Category() {
                           ? product.discountPercent
                           : undefined
                       }
-                      image={
-                        product.photoUrls[0]
-                          ? {
-                              uri: product.photoUrls[0],
-                            }
-                          : undefined
-                      }
+                      imageUrl={product.photoUrls[0]}
                       favorite={!!favorites[product.id]}
                       onToggleFavorite={() => handleToggleFavorite(product.id)}
                       onPress={() => handleOpenProduct(product.id)}

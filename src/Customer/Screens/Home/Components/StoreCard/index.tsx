@@ -1,8 +1,7 @@
-import { Ionicons } from "@expo/vector-icons";
-import { Image, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
 import type { Store } from "../../../../../Customer/Types/store";
-import { colors } from "../../../../../Shared/Styles/commonStyles";
+import { RemoteImage } from "../../../../../Shared/Components/RemoteImage";
 import { styles } from "./styles";
 
 export type StoreCardProps = {
@@ -30,21 +29,12 @@ export function StoreCard({ store, onPress }: StoreCardProps) {
       accessibilityLabel={store.name}
     >
       <View style={styles.image_area}>
-        {imageUrl ? (
-          <Image
-            source={{ uri: imageUrl }}
-            style={styles.image}
-            resizeMode="cover"
-          />
-        ) : (
-          <View style={styles.image_placeholder}>
-            <Ionicons
-              name="storefront-outline"
-              size={32}
-              color={colors.primary}
-            />
-          </View>
-        )}
+        <RemoteImage
+          uri={imageUrl}
+          style={styles.image}
+          fallbackIcon="storefront-outline"
+          iconSize={32}
+        />
 
         <View
           style={[

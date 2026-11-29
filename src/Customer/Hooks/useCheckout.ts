@@ -12,8 +12,16 @@ type PendingAttempt = {
 };
 
 type CheckoutResult =
-  | { ok: true; order: Order }
+  | { ok: true; orders: Order[] }
   | { ok: false; message: string; reviewChanged: boolean };
+
+export function getConfirmedParams(orders: Order[]) {
+  return {
+    protocol: orders.map((order) => order.protocol).join(" · "),
+    total: orders.reduce((sum, order) => sum + order.total, 0),
+    orderCount: orders.length,
+  };
+}
 
 function getCheckoutErrorMessage(error: unknown) {
   if (error instanceof ApiError) {
@@ -78,10 +86,10 @@ export function useCheckout() {
     const idempotencyKey = getIdempotencyKey(reviewToken, paymentMethod);
 
     try {
-      const order = await checkout(reviewToken, paymentMethod, idempotencyKey);
+      const orders = await checkout(reviewToken, paymentMethod, idempotencyKey);
       pendingAttemptRef.current = null;
 
-      if (!order) {
+      if (orders.length === 0) {
         return {
           ok: false,
           message: "Pagamento recusado.",
@@ -89,7 +97,7 @@ export function useCheckout() {
         };
       }
 
-      return { ok: true, order };
+      return { ok: true, orders };
     } catch (error) {
       const isRetryable =
         error instanceof ApiError &&

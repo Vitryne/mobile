@@ -462,7 +462,7 @@ export function Home() {
               showsHorizontalScrollIndicator={false}
               onEndReached={loadMoreStores}
               onEndReachedThreshold={0.5}
-              style={styles.horizontal_list}
+              style={[styles.horizontal_list, styles.store_list]}
               contentContainerStyle={styles.store_list_content}
             />
           )}
@@ -516,13 +516,7 @@ export function Home() {
                     ? product.discountPercent
                     : undefined
                 }
-                image={
-                  product.photoUrls[0]
-                    ? {
-                        uri: product.photoUrls[0],
-                      }
-                    : undefined
-                }
+                imageUrl={product.photoUrls[0]}
                 favorite={!!favorites[product.id]}
                 onToggleFavorite={() => handleToggleFavorite(product.id)}
                 onPress={() => handleOpenProduct(product.id)}

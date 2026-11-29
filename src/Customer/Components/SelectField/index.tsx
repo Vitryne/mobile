@@ -1,7 +1,8 @@
+import { BottomSheetModal } from "@/Shared/Components/BottomSheetModal";
 import { colors } from "@/Shared/Styles/commonStyles";
 import { Feather } from "@expo/vector-icons";
 import { useState } from "react";
-import { FlatList, Keyboard, Modal, Pressable, Text, View } from "react-native";
+import { FlatList, Keyboard, Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { styles as inputStyles } from "../FormInput/styles";
 import { OPTION_HEIGHT, styles } from "./styles";
@@ -80,67 +81,61 @@ export function SelectField({
         />
       </Pressable>
 
-      <Modal
+      <BottomSheetModal
         visible={isOpen}
-        transparent
-        animationType="slide"
-        statusBarTranslucent
-        onRequestClose={() => setIsOpen(false)}
+        onClose={() => setIsOpen(false)}
+        sheetStyle={[styles.sheet, { paddingBottom: insets.bottom }]}
       >
-        <Pressable style={styles.backdrop} onPress={() => setIsOpen(false)} />
+        <View style={styles.handle} />
 
-        <View style={[styles.sheet, { paddingBottom: insets.bottom }]}>
-          <View style={styles.handle} />
+        <Text style={styles.sheet_title}>{sheetTitle}</Text>
 
-          <Text style={styles.sheet_title}>{sheetTitle}</Text>
+        <FlatList
+          data={options}
+          keyExtractor={(item) => item.value}
+          initialScrollIndex={selectedIndex > 0 ? selectedIndex : undefined}
+          getItemLayout={(_, index) => ({
+            length: OPTION_HEIGHT,
+            offset: OPTION_HEIGHT * index,
+            index,
+          })}
+          showsVerticalScrollIndicator={false}
+          renderItem={({ item }) => {
+            const isSelected = item.value === value;
 
-          <FlatList
-            data={options}
-            keyExtractor={(item) => item.value}
-            initialScrollIndex={selectedIndex > 0 ? selectedIndex : undefined}
-            getItemLayout={(_, index) => ({
-              length: OPTION_HEIGHT,
-              offset: OPTION_HEIGHT * index,
-              index,
-            })}
-            showsVerticalScrollIndicator={false}
-            renderItem={({ item }) => {
-              const isSelected = item.value === value;
-
-              return (
-                <Pressable
-                  style={({ pressed }) => [
-                    styles.option,
-                    pressed && styles.option_pressed,
-                    isSelected && styles.option_selected,
+            return (
+              <Pressable
+                style={({ pressed }) => [
+                  styles.option,
+                  pressed && styles.option_pressed,
+                  isSelected && styles.option_selected,
+                ]}
+                onPress={() => handleSelect(item)}
+                accessibilityRole="button"
+                accessibilityState={{ selected: isSelected }}
+              >
+                <Text
+                  style={[
+                    styles.option_label,
+                    isSelected && styles.option_label_selected,
                   ]}
-                  onPress={() => handleSelect(item)}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: isSelected }}
                 >
-                  <Text
-                    style={[
-                      styles.option_label,
-                      isSelected && styles.option_label_selected,
-                    ]}
-                  >
-                    {item.label}
-                    {item.description ? (
-                      <Text style={styles.option_description}>
-                        {` - ${item.description}`}
-                      </Text>
-                    ) : null}
-                  </Text>
+                  {item.label}
+                  {item.description ? (
+                    <Text style={styles.option_description}>
+                      {` - ${item.description}`}
+                    </Text>
+                  ) : null}
+                </Text>
 
-                  {isSelected && (
-                    <Feather name="check" size={18} color={colors.primary} />
-                  )}
-                </Pressable>
-              );
-            }}
-          />
-        </View>
-      </Modal>
+                {isSelected && (
+                  <Feather name="check" size={18} color={colors.primary} />
+                )}
+              </Pressable>
+            );
+          }}
+        />
+      </BottomSheetModal>
     </View>
   );
 }

@@ -238,6 +238,7 @@ export function Orders() {
                   disableIntervalMomentum
                   scrollEventThrottle={16}
                   onScroll={handleCarouselScroll}
+                  style={styles.carousel_list}
                   contentContainerStyle={styles.carousel_content}
                 >
                   {activeOrders.map((order, index) => (

@@ -17,6 +17,15 @@ function mapCheckoutReview(dto: CheckoutReviewDTO): CheckoutReview {
     subtotal: item.subtotal ?? 0,
     photoUrl: item.photoUrl || null,
     status: item.status ?? "OK",
+    storeId: item.storeId ?? null,
+    storeName: item.storeName ?? "",
+  }));
+
+  const stores = (dto.stores ?? []).map((store) => ({
+    id: store.storeId ?? 0,
+    name: store.storeName ?? "",
+    items: items.filter((item) => item.storeId === store.storeId),
+    shipping: store.shippingAmount ?? 0,
   }));
 
   const issues = (dto.issues ?? [])
@@ -32,6 +41,7 @@ function mapCheckoutReview(dto: CheckoutReviewDTO): CheckoutReview {
     storeName: dto.storeName ?? "",
     address: formatAddress(dto.deliveryAddress),
     items,
+    stores,
     subtotal: dto.itemsSubtotal ?? 0,
     shipping: dto.shippingAmount ?? 0,
     total: dto.totalAmount ?? 0,
@@ -54,14 +64,17 @@ async function checkout(
   reviewToken: string,
   paymentMethod: CheckoutPaymentMethod,
   idempotencyKey: string,
-): Promise<Order | null> {
+): Promise<Order[]> {
   const response = await api.post<CheckoutResponseDTO>(
     "/orders/checkout",
     { reviewToken, paymentMethod },
     { headers: { "Idempotency-Key": idempotencyKey } },
   );
 
-  return response.data.order ? mapOrder(response.data.order) : null;
+  const orders =
+    response.data.orders ?? (response.data.order ? [response.data.order] : []);
+
+  return orders.map(mapOrder);
 }
 
 export { checkout, fetchCheckoutReview, mapCheckoutReview };

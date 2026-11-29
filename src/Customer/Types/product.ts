@@ -113,6 +113,23 @@ export type ProductData = {
   reviews: ProductReview[];
 };
 
+export type CartFeedback =
+  | {
+      type: "added";
+      name: string;
+      size: string;
+      price: number;
+      photoUrl: string | null;
+      cartCount: number;
+    }
+  | { type: "error"; title: string; message: string };
+
+export type CartFeedbackSheetProps = {
+  feedback: CartFeedback | null;
+  onClose: () => void;
+  onGoToCart: () => void;
+};
+
 export type ProductStoreProps = {
   store: ProductStoreData;
   onPress: () => void;

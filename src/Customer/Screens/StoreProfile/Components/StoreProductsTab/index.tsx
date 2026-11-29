@@ -108,9 +108,7 @@ export function StoreProductsTab({
                 ? product.discountPercent
                 : undefined
             }
-            image={
-              product.photoUrls[0] ? { uri: product.photoUrls[0] } : undefined
-            }
+            imageUrl={product.photoUrls[0]}
             favorite={!!favorites[product.id]}
             onToggleFavorite={() => onToggleFavorite(product.id)}
             onPress={() => onOpenProduct(product.id)}

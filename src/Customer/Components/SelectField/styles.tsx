@@ -12,10 +12,6 @@ export const styles = StyleSheet.create({
   placeholder: {
     color: colors.description,
   },
-  backdrop: {
-    flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.4)",
-  },
   sheet: {
     maxHeight: "60%",
     backgroundColor: colors.card,

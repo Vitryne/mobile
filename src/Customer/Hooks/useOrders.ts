@@ -1,4 +1,5 @@
 import { fetchOrders } from "@/Customer/Api/orders";
+import { useStorePhotos } from "@/Customer/Hooks/useStorePhotos";
 import type { Order } from "@/Customer/Types/orders";
 import { ApiError } from "@/Shared/Api/apiConfig";
 import { useFocusEffect } from "@react-navigation/native";
@@ -81,14 +82,22 @@ export function useOrders() {
     }
   }
 
-  const activeOrders = orders.filter(
+  const storePhotos = useStorePhotos(orders.map((order) => order.storeId));
+
+  const ordersWithPhotos = orders.map((order) => ({
+    ...order,
+    storePhotoUrl:
+      order.storeId !== null ? (storePhotos[order.storeId] ?? null) : null,
+  }));
+
+  const activeOrders = ordersWithPhotos.filter(
     (order) => order.status !== "delivered" && order.status !== "canceled",
   );
 
   return {
-    orders,
+    orders: ordersWithPhotos,
     activeOrders,
-    orderHistory: orders,
+    orderHistory: ordersWithPhotos,
     isLoading,
     loadError,
     reload,

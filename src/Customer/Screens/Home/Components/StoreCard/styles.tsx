@@ -30,13 +30,6 @@ export const styles = StyleSheet.create({
     height: "100%",
   },
 
-  image_placeholder: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: colors.primarySoft,
-  },
-
   status_badge: {
     position: "absolute",
     top: spacing.sm,

@@ -1,5 +1,6 @@
 import { Feather } from "@expo/vector-icons";
-import { Image, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
+import { RemoteImage } from "../../../../../Shared/Components/RemoteImage";
 import { colors } from "../../../../../Shared/Styles/commonStyles";
 import type { OrderHistoryCardProps } from "../../../../Types/orders";
 import { styles } from "./styles";
@@ -32,7 +33,11 @@ export default function OrderHistoryCard({
       accessibilityRole="button"
       accessibilityLabel={`Pedido ${order.protocol}`}
     >
-      <Image source={order.image} style={styles.image} resizeMode="cover" />
+      <RemoteImage
+        uri={order.storePhotoUrl}
+        style={styles.image}
+        fallbackIcon="bag-handle-outline"
+      />
 
       <View style={styles.details}>
         <Text style={styles.meta} numberOfLines={1}>
