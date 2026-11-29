@@ -45,6 +45,15 @@ export const styles = StyleSheet.create({
     color: colors.text,
   },
 
+  note: {
+    fontSize: 11,
+    color: colors.text,
+  },
+
+  note_canceled: {
+    color: colors.danger,
+  },
+
   date: {
     fontSize: 10,
     color: colors.textMuted,

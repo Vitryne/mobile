@@ -9,6 +9,8 @@ export type OrderDetailsHeaderProps = {
 export type OrderDetailsStatusProps = {
   status: OrderStatus;
   date: string;
+  // Motivo do cancelamento ou prazo de aceite, abaixo do título
+  note?: string;
   onBuyAgain: () => void;
 };
 

@@ -1,15 +1,18 @@
 import type {
   Order,
+  OrderCancellation,
+  OrderCancellationDTO,
   OrderDeliveryAddressDTO,
   OrderDTO,
   OrderStatus,
+  OrderStatusDTO,
 } from "@/Customer/Types/orders";
 import { api } from "@/Shared/Api/apiConfig";
 
 // Usada quando o item do pedido não traz foto
 const DEFAULT_IMAGE = require("../../../assets/Images/detail_1.jpg");
 
-const ORDER_STATUS_MAP: Record<string, OrderStatus> = {
+const ORDER_STATUS_MAP: Record<OrderStatusDTO, OrderStatus> = {
   AWAITING_ACCEPTANCE: "pending",
   CONFIRMED: "confirmed",
   PREPARING: "preparing",
@@ -20,7 +23,64 @@ const ORDER_STATUS_MAP: Record<string, OrderStatus> = {
 };
 
 function mapOrderStatus(status?: string): OrderStatus {
-  return (status && ORDER_STATUS_MAP[status]) || "pending";
+  return (status && ORDER_STATUS_MAP[status as OrderStatusDTO]) || "pending";
+}
+
+const CANCELLATION_REASON_LABELS: Record<string, string> = {
+  // Recusa da loja (StoreRejectionReason)
+  ITEM_UNAVAILABLE: "item indisponível",
+  STORE_CLOSED: "loja fechada",
+  OUT_OF_DELIVERY_AREA: "endereço fora da área de entrega",
+  HIGH_DEMAND: "alta demanda na loja",
+  // Cancelamento pelo cliente (ClientCancellationReason)
+  CHANGED_MIND: "desistência da compra",
+  ORDERED_BY_MISTAKE: "pedido feito por engano",
+  WRONG_ADDRESS: "endereço de entrega errado",
+  TAKING_TOO_LONG: "demora no atendimento",
+  OTHER: "outro motivo",
+};
+
+function mapCancellation(
+  dto?: OrderCancellationDTO | null,
+): OrderCancellation | undefined {
+  if (!dto?.canceledBy) return undefined;
+
+  const reason = dto.reason ? CANCELLATION_REASON_LABELS[dto.reason] : null;
+
+  if (dto.canceledBy === "SYSTEM") {
+    return {
+      canceledBy: "system",
+      description: "Cancelado automaticamente: a loja não aceitou a tempo",
+    };
+  }
+
+  if (dto.canceledBy === "STORE") {
+    return {
+      canceledBy: "store",
+      description: reason
+        ? `Recusado pela loja: ${reason}`
+        : "Recusado pela loja",
+    };
+  }
+
+  return {
+    canceledBy: "client",
+    description: reason
+      ? `Cancelado por você: ${reason}`
+      : "Cancelado por você",
+  };
+}
+
+function formatTime(value?: string | null) {
+  if (!value) return undefined;
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return undefined;
+
+  return date.toLocaleTimeString("pt-BR", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }
 
 function formatOrderDate(value?: string) {
@@ -86,6 +146,8 @@ function mapOrder(dto: OrderDTO): Order {
     discount: 0,
     paymentMethod: dto.payment?.method === "PIX" ? "pix" : "card",
     address: formatAddress(dto.deliveryAddress),
+    acceptanceDeadline: formatTime(dto.acceptanceDeadline),
+    cancellation: mapCancellation(dto.cancellation),
   };
 }
 
