@@ -16,6 +16,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { AppRefreshControl } from "../../../../Shared/Components/AppRefreshControl";
+import { PrimaryButton } from "../../../../Shared/Components/PrimaryButton";
 import { ScreenHeader } from "../../../../Shared/Components/ScreenHeader";
 import { useRefresh } from "../../../../Shared/Hooks/useRefresh";
 import { colors } from "../../../../Shared/Styles/commonStyles";
@@ -206,15 +207,11 @@ export function OrderDetails() {
         </View>
 
         <View style={styles.actions}>
-          <Pressable
-            style={styles.primary_button}
+          <PrimaryButton
+            label="Comprar novamente"
             onPress={handleBuyAgain}
-            accessibilityRole="button"
-          >
-            <Feather name="shopping-bag" size={16} color={colors.white} />
-
-            <Text style={styles.primary_button_text}>Comprar novamente</Text>
-          </Pressable>
+            icon="shopping-bag"
+          />
 
           <Pressable
             style={styles.secondary_button}

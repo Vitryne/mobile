@@ -115,22 +115,6 @@ export const styles = StyleSheet.create({
     paddingHorizontal: spacing.xs,
   },
 
-  primary_button: {
-    minHeight: 44,
-    backgroundColor: colors.primary,
-    borderRadius: radius.md,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: spacing.sm,
-  },
-
-  primary_button_text: {
-    fontSize: 13,
-    fontWeight: "700",
-    color: colors.white,
-  },
-
   secondary_button: {
     minHeight: 44,
     backgroundColor: colors.card,

@@ -118,9 +118,4 @@ export const styles = StyleSheet.create({
     color: colors.primary,
     fontWeight: "600",
   },
-  footer: {
-    paddingHorizontal: spacing.lg,
-    paddingBottom: spacing.lg,
-    paddingTop: spacing.sm,
-  },
 });

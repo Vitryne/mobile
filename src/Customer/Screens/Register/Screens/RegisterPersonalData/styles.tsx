@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
     flexGrow: 1,
     paddingHorizontal: 20,
     paddingTop: spacing.md,
-    paddingBottom: 140,
+    paddingBottom: spacing.lg,
   },
   title: {
     fontSize: 24,
@@ -47,20 +47,10 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     color: colors.description,
   },
-  footer: {
-    position: "absolute",
-    left: 0,
-    right: 0,
-    bottom: 0,
-    paddingHorizontal: 20,
-    paddingTop: 8,
-    paddingBottom: 20,
-    backgroundColor: colors.background,
-  },
   divider_row: {
     flexDirection: "row",
     alignItems: "center",
-    marginVertical: 24,
+    marginVertical: spacing.md,
   },
   divider_line: {
     flex: 1,

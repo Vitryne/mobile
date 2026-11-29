@@ -1,3 +1,7 @@
+import { PrimaryButton } from "@/Shared/Components/PrimaryButton";
+import { ScreenFooter } from "@/Shared/Components/ScreenFooter";
+import { ScreenHeader } from "@/Shared/Components/ScreenHeader";
+import { StepIndicator } from "@/Shared/Components/StepIndicator";
 import { commonStyles } from "@/Shared/Styles/commonStyles";
 import { RouteProp, useNavigation, useRoute } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -14,13 +18,10 @@ import {
   View,
 } from "react-native";
 import { FormInput } from "../../../../Components/FormInput";
-import { PrimaryButton } from "../../../../Components/PrimaryButton";
 import { setRegisterPassword } from "../../../../Hooks/registerDraft";
 import { useRegister } from "../../../../Hooks/useRegister";
 import { CustomerStackParamList } from "../../../../Types/navigation";
 import { PasswordStrength } from "../../Components/PasswordStrength";
-import { ScreenHeader } from "@/Shared/Components/ScreenHeader";
-import { StepIndicator } from "@/Shared/Components/StepIndicator";
 import { styles } from "./styles";
 
 export function RegisterPersonalData() {
@@ -118,7 +119,7 @@ export function RegisterPersonalData() {
           <FormInput
             label="Nome Completo"
             required
-            placeholder="Rafael Monteiro"
+            placeholder="Digite seu nome completo"
             value={form.fullName}
             onChangeText={form.setFullName}
             isValid={form.isFullNameValid}
@@ -146,7 +147,7 @@ export function RegisterPersonalData() {
             ref={emailRef}
             label="E-mail"
             required
-            placeholder="rafael@email.com"
+            placeholder="vitryne@email.com"
             value={form.email}
             onChangeText={form.setEmail}
             isValid={form.isEmailValid}
@@ -194,10 +195,8 @@ export function RegisterPersonalData() {
             </>
           )}
         </ScrollView>
-      </KeyboardAvoidingView>
 
-      {!isKeyboardVisible && (
-        <View style={styles.footer}>
+        <ScreenFooter horizontalPadding={20}>
           <PrimaryButton
             label={isEditMode ? "Salvar alterações" : "Continuar"}
             onPress={handleContinue}
@@ -206,7 +205,7 @@ export function RegisterPersonalData() {
             }
           />
 
-          {!isEditMode && (
+          {!isEditMode && !isKeyboardVisible && (
             <>
               <View style={styles.divider_row}>
                 <View style={styles.divider_line} />
@@ -230,8 +229,8 @@ export function RegisterPersonalData() {
               </TouchableOpacity>
             </>
           )}
-        </View>
-      )}
+        </ScreenFooter>
+      </KeyboardAvoidingView>
     </View>
   );
 }

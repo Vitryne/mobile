@@ -54,15 +54,4 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.text,
   },
-  footer: {
-    padding: spacing.md,
-  },
-  submit_button: {
-    flexDirection: "row",
-    justifyContent: "center",
-    gap: spacing.sm,
-  },
-  submit_button_disabled: {
-    opacity: 0.7,
-  },
 });

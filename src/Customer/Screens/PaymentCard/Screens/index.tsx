@@ -1,14 +1,10 @@
 import { Feather } from "@expo/vector-icons";
 import React from "react";
-import {
-  ActivityIndicator,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { PrimaryButton } from "../../../../Shared/Components/PrimaryButton";
+import { ScreenFooter } from "../../../../Shared/Components/ScreenFooter";
 import { ScreenHeader } from "../../../../Shared/Components/ScreenHeader";
 import { colors, commonStyles } from "../../../../Shared/Styles/commonStyles";
 import { usePaymentCardForm } from "../../../Hooks/usePaymentCardForm";
@@ -32,13 +28,11 @@ export const PaymentCardScreen = () => {
   } = usePaymentCardForm();
 
   return (
-    <SafeAreaView
-      style={commonStyles.screen}
-      edges={["bottom", "left", "right"]}
-    >
+    <SafeAreaView style={commonStyles.screen} edges={["left", "right"]}>
       <ScreenHeader title="Novo cartão" onBack={goBack} />
 
       <ScrollView
+        style={commonStyles.flex_1}
         contentContainerStyle={commonStyles.scroll_content}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
@@ -134,26 +128,14 @@ export const PaymentCardScreen = () => {
         </TouchableOpacity>
       </ScrollView>
 
-      <View style={styles.footer}>
-        <TouchableOpacity
-          style={[
-            commonStyles.button,
-            styles.submit_button,
-            isSubmitting && styles.submit_button_disabled,
-          ]}
+      <ScreenFooter>
+        <PrimaryButton
+          label="Salvar cartão"
           onPress={handleSubmit}
-          disabled={isSubmitting}
-        >
-          {isSubmitting ? (
-            <ActivityIndicator color={colors.white} />
-          ) : (
-            <>
-              <Feather name="check" size={18} color={colors.white} />
-              <Text style={commonStyles.button_text}>Salvar cartão</Text>
-            </>
-          )}
-        </TouchableOpacity>
-      </View>
+          loading={isSubmitting}
+          icon="check"
+        />
+      </ScreenFooter>
     </SafeAreaView>
   );
 };

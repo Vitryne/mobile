@@ -66,10 +66,6 @@ export const styles = StyleSheet.create({
     marginTop: spacing.md,
     lineHeight: 18,
   },
-  footer: {
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.md,
-  },
   backdrop: {
     flex: 1,
     backgroundColor: "rgba(0, 0, 0, 0.4)",

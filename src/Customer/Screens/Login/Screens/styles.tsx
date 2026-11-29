@@ -1,40 +1,29 @@
 import { StyleSheet } from "react-native";
-import { colors, radius } from "../../../../Shared/Styles/commonStyles";
+import {
+  colors,
+  radius,
+  spacing,
+} from "../../../../Shared/Styles/commonStyles";
 
 export const styles = StyleSheet.create({
   header: {
     paddingHorizontal: 24,
     paddingTop: 125,
   },
-  logo_row: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  badge: {
-    backgroundColor: colors.primarySoft,
-    paddingHorizontal: 8,
-    paddingVertical: 8,
-    borderRadius: radius.full,
-    marginLeft: 10,
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  badge_text: {
-    color: colors.primary,
-    fontSize: 11,
-    fontWeight: "700",
-    marginLeft: 5,
-  },
   title: {
     fontSize: 30,
     fontWeight: "700",
     color: colors.text,
-    marginTop: 32,
+    marginTop: spacing.md,
   },
   subtitle: {
-    fontSize: 16,
+    maxWidth: "70%",
+    fontSize: 14,
     color: colors.textMuted,
-    marginTop: 8,
+    marginTop: spacing.sm,
+  },
+  password_field: {
+    marginTop: spacing.md,
   },
   scroll_content: {
     flexGrow: 1,
@@ -48,29 +37,21 @@ export const styles = StyleSheet.create({
     marginTop: 8,
   },
   forgot_password_link: {
-    alignSelf: "center",
-    marginTop: 8,
-    marginBottom: 24,
+    alignSelf: "flex-end",
+    marginTop: spacing.sm,
+    marginBottom: spacing.xl + spacing.md,
+  },
+  submit_shadow: {
+    shadowColor: colors.primary,
+    shadowOffset: { width: 0, height: spacing.sm },
+    shadowOpacity: 0.25,
+    shadowRadius: spacing.md,
+    elevation: 6,
   },
   forgot_password_text: {
     color: colors.primary,
     fontSize: 12,
     fontWeight: "600",
-  },
-  submit_button: {
-    height: 54,
-    borderRadius: radius.lg,
-    backgroundColor: colors.primary,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  submit_button_disabled: {
-    opacity: 0.5,
-  },
-  submit_button_text: {
-    color: colors.white,
-    fontSize: 16,
-    fontWeight: "700",
   },
   divider_row: {
     flexDirection: "row",
@@ -116,12 +97,12 @@ export const styles = StyleSheet.create({
   },
   signup_text: {
     color: colors.textMuted,
-    fontSize: 14,
+    fontSize: 13,
   },
   signup_link: {
     color: colors.primary,
-    fontSize: 14,
-    fontWeight: "700",
+    fontSize: 13,
+    fontWeight: "500",
   },
   footer: {
     position: "absolute",
@@ -137,11 +118,11 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     flexDirection: "row",
     justifyContent: "center",
-    gap: 8,
+    gap: 6,
   },
   client_login_text: {
     color: colors.textMuted,
-    fontSize: 13,
+    fontSize: 12,
   },
   google_icon: {
     width: 20,

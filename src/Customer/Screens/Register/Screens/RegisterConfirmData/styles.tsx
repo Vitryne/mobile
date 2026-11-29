@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
     flexGrow: 1,
     paddingHorizontal: 20,
     paddingTop: spacing.md,
-    paddingBottom: 32,
+    paddingBottom: spacing.lg,
   },
   title: {
     fontSize: 24,
@@ -76,22 +76,20 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "flex-start",
     marginTop: 2,
-    marginBottom: 36,
   },
   checkCircle: {
-    width: 17,
-    height: 17,
-    borderRadius: 9,
+    width: 16,
+    height: 16,
+    borderRadius: radius.full,
     backgroundColor: colors.primary,
     alignItems: "center",
     justifyContent: "center",
-    marginRight: 8,
-    marginTop: 1,
+    marginRight: spacing.sm,
   },
   termsText: {
     flex: 1,
     fontSize: 10,
-    lineHeight: 14,
+    lineHeight: 16,
     color: colors.textMuted,
   },
   link: {
@@ -102,9 +100,5 @@ export const styles = StyleSheet.create({
     color: colors.danger,
     fontSize: 12,
     textAlign: "center",
-    marginBottom: 12,
-  },
-  buttonContainer: {
-    marginTop: "auto",
   },
 });

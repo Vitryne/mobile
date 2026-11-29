@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
     flexGrow: 1,
     paddingHorizontal: 20,
     paddingTop: spacing.md,
-    paddingBottom: 140,
+    paddingBottom: spacing.lg,
   },
   title: {
     fontSize: 24,
@@ -42,15 +42,5 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     color: colors.primary,
     lineHeight: 17,
-  },
-  footer: {
-    position: "absolute",
-    left: 0,
-    right: 0,
-    bottom: 0,
-    paddingHorizontal: 20,
-    paddingTop: 12,
-    paddingBottom: 20,
-    backgroundColor: colors.background,
   },
 });

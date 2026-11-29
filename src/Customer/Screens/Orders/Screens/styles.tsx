@@ -78,6 +78,10 @@ export const styles = StyleSheet.create({
     gap: 12,
   },
 
+  carousel_empty: {
+    marginHorizontal: 18,
+  },
+
   pagination: {
     flexDirection: "row",
     alignItems: "center",

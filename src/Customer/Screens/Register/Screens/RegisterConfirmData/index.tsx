@@ -7,11 +7,13 @@ import {
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 
-import { PrimaryButton } from "../../../../Components/PrimaryButton";
 import { useCustomerSession } from "../../../../Context/customerSessionContext";
 import { useRegister } from "../../../../Hooks/useRegister";
 import type { CustomerStackParamList } from "../../../../Types/navigation";
+import { PrimaryButton } from "@/Shared/Components/PrimaryButton";
+import { ScreenFooter } from "@/Shared/Components/ScreenFooter";
 import { ScreenHeader } from "@/Shared/Components/ScreenHeader";
+import { commonStyles } from "@/Shared/Styles/commonStyles";
 import { StepIndicator } from "@/Shared/Components/StepIndicator";
 import { styles } from "./styles";
 
@@ -82,7 +84,9 @@ export function RegisterConfirmData() {
       <ScreenHeader right={<StepIndicator currentStep={4} />} />
 
       <ScrollView
+        style={commonStyles.flex_1}
         contentContainerStyle={styles.scrollContent}
+        keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
         <Text style={styles.title}>Quase lá, confira tudo.</Text>
@@ -201,21 +205,21 @@ export function RegisterConfirmData() {
             e <Text style={styles.link}>Política de Privacidade</Text>.
           </Text>
         </View>
+      </ScrollView>
 
+      <ScreenFooter horizontalPadding={20}>
         {register.errorMessage ? (
           <Text style={styles.error_text}>{register.errorMessage}</Text>
         ) : null}
 
-        <View style={styles.buttonContainer}>
-          <PrimaryButton
-            label={
-              register.isSubmitting ? "Finalizando..." : "Finalizar cadastro"
-            }
-            onPress={handleFinish}
-            disabled={register.isSubmitting}
-          />
-        </View>
-      </ScrollView>
+        <PrimaryButton
+          label={
+            register.isSubmitting ? "Finalizando..." : "Finalizar cadastro"
+          }
+          onPress={handleFinish}
+          disabled={register.isSubmitting}
+        />
+      </ScreenFooter>
     </View>
   );
 }

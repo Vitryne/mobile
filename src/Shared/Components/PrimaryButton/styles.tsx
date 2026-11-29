@@ -1,22 +1,23 @@
 import { StyleSheet } from "react-native";
-import { colors } from "../../../Shared/Styles/commonStyles";
+import { colors, radius, spacing } from "../../Styles/commonStyles";
 
 export const styles = StyleSheet.create({
   container: {
+    height: 54,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 8,
-    height: 54,
-    borderRadius: 14,
+    gap: spacing.sm,
+    paddingHorizontal: spacing.md,
+    borderRadius: radius.lg,
     backgroundColor: colors.primary,
   },
   container_disabled: {
     opacity: 0.4,
   },
   label: {
+    color: colors.white,
     fontSize: 16,
     fontWeight: "700",
-    color: "#FFFFFF",
   },
 });
