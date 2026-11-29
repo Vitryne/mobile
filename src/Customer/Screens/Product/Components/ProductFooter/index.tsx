@@ -1,7 +1,8 @@
 import type { ProductFooterProps } from "@/Customer/Types/product";
+import { PrimaryButton } from "@/Shared/Components/PrimaryButton";
 import { colors } from "@/Shared/Styles/commonStyles";
 import { Ionicons } from "@expo/vector-icons";
-import { Text, TouchableOpacity, View } from "react-native";
+import { TouchableOpacity, View } from "react-native";
 import { styles } from "./styles";
 
 export function ProductFooter({
@@ -25,17 +26,13 @@ export function ProductFooter({
         />
       </TouchableOpacity>
 
-      <TouchableOpacity
-        style={styles.add_button}
-        activeOpacity={0.8}
-        disabled={isAdding}
+      <PrimaryButton
+        label={isAdding ? "Adicionando..." : `Adicionar · ${price}`}
         onPress={onAddToCart}
-      >
-        <Ionicons name="bag-handle-outline" size={20} color={colors.white} />
-        <Text style={styles.add_text}>
-          {isAdding ? "Adicionando..." : `Adicionar · ${price}`}
-        </Text>
-      </TouchableOpacity>
+        disabled={isAdding}
+        icon="shopping-bag"
+        style={styles.add_button}
+      />
     </View>
   );
 }

@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
     flexGrow: 1,
     paddingHorizontal: 20,
     paddingTop: spacing.md,
-    paddingBottom: 140,
+    paddingBottom: spacing.lg,
   },
   title: {
     fontSize: 24,

@@ -14,6 +14,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { PrimaryButton } from "../../../../Shared/Components/PrimaryButton";
 import { colors, commonStyles } from "../../../../Shared/Styles/commonStyles";
 import { AppStackParamList } from "../../../../Shared/Types/navigation";
 
@@ -134,20 +135,11 @@ export function Login() {
             <Text style={styles.forgot_password_text}>Esqueci minha senha</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity
-            style={[
-              styles.submit_button,
-              (!form.isFormValid || form.isSubmitting) &&
-                styles.submit_button_disabled,
-            ]}
-            activeOpacity={0.8}
-            disabled={!form.isFormValid || form.isSubmitting}
+          <PrimaryButton
+            label={form.isSubmitting ? "Entrando..." : "Entrar"}
             onPress={handleLogin}
-          >
-            <Text style={styles.submit_button_text}>
-              {form.isSubmitting ? "Entrando..." : "Entrar"}
-            </Text>
-          </TouchableOpacity>
+            disabled={!form.isFormValid || form.isSubmitting}
+          />
 
           <View style={styles.divider_row}>
             <View style={styles.divider_line} />

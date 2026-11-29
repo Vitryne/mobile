@@ -1,5 +1,6 @@
+import { PrimaryButton } from "@/Shared/Components/PrimaryButton";
 import { formatPrice } from "@/Shared/Utils/formatPrice";
-import { Pressable, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { styles } from "./styles";
 
 type Props = {
@@ -32,13 +33,13 @@ export default function CartFooter({
         <Text style={styles.total_value}>{formatPrice(total)}</Text>
       </View>
 
-      <Pressable
-        style={styles.button}
+      <PrimaryButton
+        label="Continuar para pagamento"
         onPress={onContinue}
-        accessibilityRole="button"
-      >
-        <Text style={styles.button_text}>Continuar para pagamento</Text>
-      </Pressable>
+        icon="arrow-right"
+        iconPosition="right"
+        style={styles.button}
+      />
     </View>
   );
 }

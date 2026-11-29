@@ -1,4 +1,5 @@
 import { colors, commonStyles } from "@/Shared/Styles/commonStyles";
+import { PrimaryButton } from "@/Shared/Components/PrimaryButton";
 import { Feather, Octicons } from "@expo/vector-icons";
 import type { CompositeNavigationProp } from "@react-navigation/native";
 import { useNavigation } from "@react-navigation/native";
@@ -121,20 +122,11 @@ export function Login() {
             <Text style={styles.forgot_password_text}>Esqueci minha senha</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity
-            style={[
-              styles.submit_button,
-              (!form.isFormValid || form.isSubmitting) &&
-                styles.submit_button_disabled,
-            ]}
-            activeOpacity={0.8}
-            disabled={!form.isFormValid || form.isSubmitting}
+          <PrimaryButton
+            label={form.isSubmitting ? "Entrando..." : "Entrar"}
             onPress={handleLogin}
-          >
-            <Text style={styles.submit_button_text}>
-              {form.isSubmitting ? "Entrando..." : "Entrar"}
-            </Text>
-          </TouchableOpacity>
+            disabled={!form.isFormValid || form.isSubmitting}
+          />
 
           <View style={styles.divider_row}>
             <View style={styles.divider_line} />

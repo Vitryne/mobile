@@ -51,12 +51,6 @@ export const styles = StyleSheet.create({
     fontWeight: "600",
     color: colors.white,
   },
-  footer: {
-    paddingHorizontal: spacing.md,
-    paddingTop: spacing.sm,
-    paddingBottom: spacing.md,
-    gap: spacing.sm,
-  },
   actions_row: {
     flexDirection: "row",
     gap: spacing.sm,

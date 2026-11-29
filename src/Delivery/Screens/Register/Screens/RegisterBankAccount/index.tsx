@@ -1,4 +1,4 @@
-import { colors, commonStyles } from "@/Shared/Styles/commonStyles";
+import { colors, commonStyles, spacing } from "@/Shared/Styles/commonStyles";
 import { Feather } from "@expo/vector-icons";
 import { useState } from "react";
 import {
@@ -14,7 +14,8 @@ import {
 } from "react-native";
 import { FormInput } from "../../../../Components/FormInput";
 import { useBankAccountForm } from "../../../../Hooks/useBankAccountForm";
-import { PrimaryButton } from "../../Components/PrimaryButton";
+import { PrimaryButton } from "@/Shared/Components/PrimaryButton";
+import { ScreenFooter } from "@/Shared/Components/ScreenFooter";
 import { ScreenHeader } from "@/Shared/Components/ScreenHeader";
 import { StepIndicator } from "@/Shared/Components/StepIndicator";
 import { BANKS } from "./banks";
@@ -36,7 +37,6 @@ export function RegisterBankAccount() {
     scrollViewRef,
     accountRef,
     pixKeyRef,
-    isKeyboardVisible,
     handleSelectBank,
     handleFinish,
     focusAccount,
@@ -132,17 +132,16 @@ export function RegisterBankAccount() {
             A conta precisa estar no mesmo CPF informado no passo 1.
           </Text>
         </ScrollView>
-      </KeyboardAvoidingView>
 
-      {!isKeyboardVisible && (
-        <View style={styles.footer}>
+        <ScreenFooter horizontalPadding={spacing.lg}>
           <PrimaryButton
             label="Concluir Cadastro"
             onPress={handleFinish}
             disabled={!isFormValid}
+            icon="arrow-right"
           />
-        </View>
-      )}
+        </ScreenFooter>
+      </KeyboardAvoidingView>
 
       <Modal
         visible={isBankModalOpen}

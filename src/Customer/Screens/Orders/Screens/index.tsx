@@ -313,7 +313,7 @@ export function Orders() {
                 )}
               </>
             ) : (
-              <View style={styles.empty_state}>
+              <View style={[styles.empty_state, styles.carousel_empty]}>
                 <Text style={styles.empty_text}>
                   Nenhum pedido em andamento.
                 </Text>

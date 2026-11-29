@@ -1,5 +1,4 @@
 import { FormInput } from "@/Customer/Components/FormInput";
-import { PrimaryButton } from "@/Customer/Components/PrimaryButton";
 import { SecundaryButton } from "@/Customer/Components/SecundaryButton";
 import { useAddressForm } from "@/Customer/Hooks/useAddressForm";
 import type { AddressFormField } from "@/Customer/Types/address";
@@ -19,6 +18,8 @@ import {
   type TextInputProps,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { PrimaryButton } from "@/Shared/Components/PrimaryButton";
+import { ScreenFooter } from "@/Shared/Components/ScreenFooter";
 import { ScreenHeader } from "@/Shared/Components/ScreenHeader";
 import { styles } from "./styles";
 
@@ -148,7 +149,7 @@ export function AddressForm({ navigation, route }: Props) {
   }
 
   return (
-    <SafeAreaView style={styles.screen} edges={["bottom", "left", "right"]}>
+    <SafeAreaView style={styles.screen} edges={["left", "right"]}>
       <ScreenHeader title={title} />
 
       <KeyboardAvoidingView
@@ -156,6 +157,7 @@ export function AddressForm({ navigation, route }: Props) {
         behavior={Platform.OS === "ios" ? "padding" : "height"}
       >
         <ScrollView
+          style={commonStyles.flex_1}
           contentContainerStyle={styles.scroll_content}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
@@ -187,7 +189,7 @@ export function AddressForm({ navigation, route }: Props) {
           ) : null}
         </ScrollView>
 
-        <View style={styles.footer}>
+        <ScreenFooter>
           {form.isEditing ? (
             <View style={styles.actions_row}>
               <View style={styles.actions_main}>
@@ -223,7 +225,7 @@ export function AddressForm({ navigation, route }: Props) {
             onPress={handleSubmit}
             disabled={isBusy}
           />
-        </View>
+        </ScreenFooter>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );

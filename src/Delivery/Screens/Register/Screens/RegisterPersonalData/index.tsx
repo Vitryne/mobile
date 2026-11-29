@@ -1,7 +1,7 @@
 import { commonStyles } from "@/Shared/Styles/commonStyles";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import {
   Keyboard,
   KeyboardAvoidingView,
@@ -15,7 +15,8 @@ import { FormInput } from "../../../../Components/FormInput";
 import { useRegisterForm } from "../../../../Hooks/registroForm";
 import { DeliveryStackParamList } from "../../../../Types/navigation";
 import { PasswordStrength } from "../../Components/PasswordStrength";
-import { PrimaryButton } from "../../Components/PrimaryButton";
+import { PrimaryButton } from "@/Shared/Components/PrimaryButton";
+import { ScreenFooter } from "@/Shared/Components/ScreenFooter";
 import { ScreenHeader } from "@/Shared/Components/ScreenHeader";
 import { StepIndicator } from "@/Shared/Components/StepIndicator";
 import { styles } from "./styles";
@@ -24,7 +25,6 @@ export function RegisterPersonalData() {
   const form = useRegisterForm();
 
   const scrollViewRef = useRef<ScrollView>(null);
-  const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
   const navigation =
     useNavigation<NativeStackNavigationProp<DeliveryStackParamList>>();
 
@@ -46,12 +46,10 @@ export function RegisterPersonalData() {
         clearTimeout(hideTimeout);
         hideTimeout = null;
       }
-      setIsKeyboardVisible(true);
     });
 
     const hideSub = Keyboard.addListener(hideEvent, () => {
       hideTimeout = setTimeout(() => {
-        setIsKeyboardVisible(false);
         scrollViewRef.current?.scrollTo({ y: 0, animated: true });
       }, 80);
     });
@@ -175,17 +173,16 @@ export function RegisterPersonalData() {
             onSubmitEditing={() => Keyboard.dismiss()}
           />
         </ScrollView>
-      </KeyboardAvoidingView>
 
-      {!isKeyboardVisible && (
-        <View style={styles.footer}>
+        <ScreenFooter horizontalPadding={20}>
           <PrimaryButton
             label="Continuar"
             onPress={handleContinue}
             disabled={!form.isFormValid}
+            icon="arrow-right"
           />
-        </View>
-      )}
+        </ScreenFooter>
+      </KeyboardAvoidingView>
     </View>
   );
 }

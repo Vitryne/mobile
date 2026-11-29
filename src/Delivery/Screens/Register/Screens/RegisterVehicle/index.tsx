@@ -1,4 +1,4 @@
-import { colors, commonStyles } from "@/Shared/Styles/commonStyles";
+import { colors, commonStyles, spacing } from "@/Shared/Styles/commonStyles";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -13,7 +13,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useVehicleForm } from "../../../../Hooks/useVehicleForm";
 import type { DeliveryStackParamList } from "../../../../Types/navigation";
 import type { VehicleFieldWidth } from "../../../../Types/vehicle";
-import { PrimaryButton } from "../../Components/PrimaryButton";
+import { PrimaryButton } from "@/Shared/Components/PrimaryButton";
+import { ScreenFooter } from "@/Shared/Components/ScreenFooter";
 import { ScreenHeader } from "@/Shared/Components/ScreenHeader";
 import { StepIndicator } from "@/Shared/Components/StepIndicator";
 import { styles } from "./styles";
@@ -50,6 +51,7 @@ export function RegisterVehicle() {
       <ScrollView
         style={commonStyles.flex_1}
         contentContainerStyle={styles.scroll_content}
+        keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
         <Text style={styles.title}>Dados do veículo</Text>
@@ -144,13 +146,14 @@ export function RegisterVehicle() {
         </View>
       </ScrollView>
 
-      <View style={styles.footer}>
+      <ScreenFooter horizontalPadding={spacing.lg}>
         <PrimaryButton
           label="Continuar"
           onPress={handleContinue}
           disabled={!isFormValid}
+          icon="arrow-right"
         />
-      </View>
+      </ScreenFooter>
     </SafeAreaView>
   );
 }

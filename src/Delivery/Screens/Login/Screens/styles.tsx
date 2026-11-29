@@ -52,21 +52,6 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: "600",
   },
-  submit_button: {
-    height: 54,
-    borderRadius: radius.lg,
-    backgroundColor: colors.primary,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  submit_button_disabled: {
-    opacity: 0.5,
-  },
-  submit_button_text: {
-    color: colors.white,
-    fontSize: 16,
-    fontWeight: "700",
-  },
   divider_row: {
     flexDirection: "row",
     alignItems: "center",

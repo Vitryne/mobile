@@ -124,14 +124,7 @@ export const styles = StyleSheet.create({
   },
 
   footer: {
-    position: "absolute",
-    left: 0,
-    right: 0,
-    bottom: 0,
-    paddingLeft: 22,
-    paddingRight: 20,
-    gap: 30,
-    backgroundColor: colors.background,
+    gap: spacing.lg,
   },
   securityNote: {
     flexDirection: "row",

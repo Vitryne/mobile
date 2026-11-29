@@ -8,6 +8,7 @@ import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { PrimaryButton } from "../../../../Shared/Components/PrimaryButton";
 import { colors } from "../../../../Shared/Styles/commonStyles";
 import type { CustomerStackParamList } from "../../../Types/navigation";
 
@@ -51,15 +52,11 @@ export function OrderConfirmed() {
         <ConfirmedSummary protocol={protocol} total={total} />
 
         <View style={styles.actions}>
-          <Pressable
-            style={styles.primary_button}
+          <PrimaryButton
+            label="Acompanhar pedido"
             onPress={handleTrackOrder}
-            accessibilityRole="button"
-          >
-            <Feather name="file-text" size={16} color={colors.white} />
-
-            <Text style={styles.primary_button_text}>Acompanhar pedido</Text>
-          </Pressable>
+            icon="file-text"
+          />
 
           <Pressable
             style={styles.secondary_button}

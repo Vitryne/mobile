@@ -11,7 +11,7 @@ import {
   View,
   ViewToken,
 } from "react-native";
-import { PrimaryButton } from "../../../Components/PrimaryButton";
+import { PrimaryButton } from "../../../../Shared/Components/PrimaryButton";
 import { SecundaryButton } from "../../../Components/SecundaryButton";
 
 import { CustomerStackParamList } from "../../../Types/navigation";

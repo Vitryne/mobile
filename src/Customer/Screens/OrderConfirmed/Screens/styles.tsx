@@ -65,23 +65,6 @@ export const styles = StyleSheet.create({
     marginTop: spacing.xl,
   },
 
-  primary_button: {
-    height: 48,
-    borderRadius: radius.md,
-    backgroundColor: colors.primary,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: spacing.sm,
-    elevation: 4,
-  },
-
-  primary_button_text: {
-    fontSize: 14,
-    fontWeight: "700",
-    color: colors.white,
-  },
-
   secondary_button: {
     height: 46,
     borderWidth: 1,
