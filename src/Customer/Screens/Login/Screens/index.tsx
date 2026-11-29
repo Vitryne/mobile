@@ -94,7 +94,7 @@ export function Login() {
           <FormInput
             ref={emailRef}
             label="E-mail"
-            placeholder="seuemail@exemplo.com"
+            placeholder="vitryne@email.com"
             value={form.email}
             onChangeText={form.setEmail}
             isValid={form.isEmailValid}
