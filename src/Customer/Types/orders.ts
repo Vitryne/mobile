@@ -9,6 +9,15 @@ export type OrderStatus =
   | "delivered"
   | "canceled";
 
+// Quem cancelou: o próprio cliente, a loja (recusa) ou o sistema (prazo de aceite)
+export type OrderCanceledBy = "client" | "store" | "system";
+
+export type OrderCancellation = {
+  canceledBy: OrderCanceledBy;
+  // Texto pronto para exibir, ex.: "Recusado pela loja: item indisponível"
+  description: string;
+};
+
 export type OrderProduct = {
   id: string;
   name: string;
@@ -38,6 +47,10 @@ export type Order = {
   address?: string;
   pickupCode?: string;
   deliveryCode?: string;
+  // Horário-limite (HH:mm) para a loja aceitar; só em "pending"
+  acceptanceDeadline?: string;
+  // Só em pedidos cancelados
+  cancellation?: OrderCancellation;
 };
 
 export type FeaturedOrderProps = {
@@ -79,12 +92,33 @@ export type OrderDeliveryAddressDTO = {
   state?: string;
 };
 
+// Ciclo de vida no backend (OrderStatus.java):
+// AWAITING_ACCEPTANCE → CONFIRMED → PREPARING → READY_FOR_PICKUP → OUT_FOR_DELIVERY → DELIVERED
+// CANCELED: recusa da loja, cancelamento pelo cliente ou prazo de aceite vencido
+export type OrderStatusDTO =
+  | "AWAITING_ACCEPTANCE"
+  | "CONFIRMED"
+  | "PREPARING"
+  | "READY_FOR_PICKUP"
+  | "OUT_FOR_DELIVERY"
+  | "DELIVERED"
+  | "CANCELED";
+
+export type OrderCancellationDTO = {
+  canceledBy?: "CLIENT" | "STORE" | "SYSTEM";
+  // STORE: StoreRejectionReason; CLIENT: ClientCancellationReason; SYSTEM: ACCEPTANCE_TIMEOUT
+  reason?: string;
+  canceledAt?: string;
+};
+
 export type OrderDTO = {
   id?: number;
   userId?: number;
   storeId?: number;
   storeName?: string;
-  status?: "CONFIRMED" | "PREPARING";
+  status?: OrderStatusDTO;
+  acceptanceDeadline?: string | null;
+  cancellation?: OrderCancellationDTO | null;
   itemsSubtotal?: number;
   shippingAmount?: number;
   totalAmount?: number;

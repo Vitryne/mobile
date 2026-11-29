@@ -132,6 +132,12 @@ export function OrderDetails() {
         <OrderDetailsStatus
           status={order.status}
           date={order.date}
+          note={
+            order.cancellation?.description ??
+            (order.status === "pending" && order.acceptanceDeadline
+              ? `A loja tem até ${order.acceptanceDeadline} para aceitar`
+              : undefined)
+          }
           onBuyAgain={handleBuyAgain}
         />
 

@@ -75,11 +75,17 @@ export default function FeaturedOrder({
   const isPickup = order.status === "ready_for_pickup";
   const isDelivering = order.status === "delivering";
 
-  const showCode = isPickup || isDelivering;
-
+  // O backend ainda não devolve os códigos; só mostra quando vier um de verdade
   const code = isPickup
-    ? (order.pickupCode ?? "1524")
-    : (order.deliveryCode ?? "4829");
+    ? order.pickupCode
+    : isDelivering
+      ? order.deliveryCode
+      : undefined;
+
+  const description =
+    order.status === "pending" && order.acceptanceDeadline
+      ? `A loja tem até ${order.acceptanceDeadline} para aceitar`
+      : status.description;
 
   return (
     <View style={styles.wrapper}>
@@ -134,10 +140,10 @@ export default function FeaturedOrder({
           <View style={styles.status_info}>
             <Text style={styles.status_title}>{status.title}</Text>
 
-            <Text style={styles.status_description}>{status.description}</Text>
+            <Text style={styles.status_description}>{description}</Text>
           </View>
 
-          {showCode && (
+          {code ? (
             <View style={styles.code_container}>
               <Text style={styles.code_label}>
                 {isPickup ? "CÓDIGO DE COLETA" : "CÓDIGO DE ENTREGA"}
@@ -145,7 +151,7 @@ export default function FeaturedOrder({
 
               <Text style={styles.code_value}>{code.split("").join("  ")}</Text>
             </View>
-          )}
+          ) : null}
         </View>
 
         <View style={styles.divider} />

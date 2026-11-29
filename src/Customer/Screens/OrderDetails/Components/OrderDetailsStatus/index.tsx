@@ -18,6 +18,7 @@ const STATUS_LABELS: Record<OrderStatus, string> = {
 export default function OrderDetailsStatus({
   status,
   date,
+  note,
   onBuyAgain,
 }: OrderDetailsStatusProps) {
   const delivered = status === "delivered";
@@ -57,6 +58,12 @@ export default function OrderDetailsStatus({
 
       <View style={styles.details}>
         <Text style={styles.title}>{STATUS_LABELS[status]}</Text>
+
+        {note ? (
+          <Text style={[styles.note, canceled && styles.note_canceled]}>
+            {note}
+          </Text>
+        ) : null}
 
         <Text style={styles.date}>{date}</Text>
       </View>
