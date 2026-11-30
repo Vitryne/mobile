@@ -1,8 +1,8 @@
 import { StyleSheet } from "react-native";
 import {
-    colors,
-    radius,
-    spacing,
+  colors,
+  radius,
+  spacing,
 } from "../../../../Shared/Styles/commonStyles";
 
 export const styles = StyleSheet.create({
@@ -43,5 +43,41 @@ export const styles = StyleSheet.create({
     flex: 1,
     fontSize: 13,
     color: colors.textMuted,
+  },
+  center: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: spacing.lg,
+    gap: spacing.md,
+  },
+  message_text: {
+    fontSize: 14,
+    color: colors.textMuted,
+    textAlign: "center",
+  },
+  error_text: {
+    fontSize: 13,
+    color: colors.danger,
+    backgroundColor: colors.dangerSoft,
+    borderRadius: radius.md,
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.md,
+  },
+  retry_button: {
+    backgroundColor: colors.primary,
+    borderRadius: radius.full,
+    paddingVertical: 10,
+    paddingHorizontal: spacing.lg,
+  },
+  retry_text: {
+    fontSize: 14,
+    fontWeight: "600",
+    color: colors.white,
+  },
+  clear_text: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: colors.primary,
   },
 });

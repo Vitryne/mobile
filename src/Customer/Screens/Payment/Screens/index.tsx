@@ -1,59 +1,46 @@
-import {
-  useNavigation,
-  useRoute,
-  type RouteProp,
-} from "@react-navigation/native";
+import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useState } from "react";
-import { Alert, View } from "react-native";
+import {
+  ActivityIndicator,
+  Alert,
+  Pressable,
+  ScrollView,
+  Text,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { ScreenHeader } from "../../../../Shared/Components/ScreenHeader";
+import { colors } from "../../../../Shared/Styles/commonStyles";
+import { getConfirmedParams, useCheckout } from "../../../Hooks/useCheckout";
+import { useCheckoutReview } from "../../../Hooks/useCheckoutReview";
 import type { CustomerStackParamList } from "../../../Types/navigation";
 import type { PaymentMethod } from "../../../Types/payment";
+import CheckoutIssues from "../Components/CheckoutIssues";
 import DeliveryAddress from "../Components/DeliveryAddress";
 import OrderSummary from "../Components/OrderSummary";
 import PaymentFooter from "../Components/PaymentFooter";
-import PaymentHeader from "../Components/PaymentHeader";
 import PaymentMethods from "../Components/PaymentMethods";
 
 import { styles } from "./styles";
 
 type Navigation = NativeStackNavigationProp<CustomerStackParamList, "Payment">;
 
-type PaymentRoute = RouteProp<CustomerStackParamList, "Payment">;
-
 export function Payment() {
   const navigation = useNavigation<Navigation>();
-  const route = useRoute<PaymentRoute>();
 
   const [method, setMethod] = useState<PaymentMethod>("pix");
 
-  const stores = route.params.stores;
+  const { review, isLoading, loadError, reload } = useCheckoutReview();
 
-  const subtotal = stores.reduce(
-    (sum, store) =>
-      sum +
-      store.items.reduce(
-        (total, item) => total + item.price * item.quantity,
-        0,
-      ),
-    0,
-  );
-
-  const delivery = stores.reduce((sum, store) => sum + store.deliveryFee, 0);
-
-  const discount = method === "pix" ? subtotal * 0.05 : 0;
-
-  const total = subtotal + delivery - discount;
+  const { isSubmitting, confirmOrder } = useCheckout();
 
   function handleBack() {
     navigation.goBack();
   }
 
   function handleChangeAddress() {
-    Alert.alert(
-      "Endereço",
-      "A alteração de endereço ainda não foi implementada.",
-    );
+    navigation.navigate("AddressList", { mode: "order" });
   }
 
   function handleAddCoupon() {
@@ -69,49 +56,98 @@ export function Payment() {
     setMethod(selectedMethod);
   }
 
+  async function handleConfirmCard(reviewToken: string) {
+    const result = await confirmOrder(reviewToken, "CREDIT_CARD");
+
+    if (result.ok) {
+      navigation.replace("OrderConfirmed", getConfirmedParams(result.orders));
+      return;
+    }
+
+    if (result.reviewChanged) reload();
+
+    Alert.alert("Não foi possível confirmar", result.message);
+  }
+
   function handleConfirm() {
+    if (!review?.canConfirm || !review.reviewToken) return;
+
     if (method === "pix") {
       navigation.navigate("PaymentPIX", {
-        amount: total,
+        amount: review.total,
+        reviewToken: review.reviewToken,
       });
       return;
     }
 
     if (method === "savedCard") {
-      Alert.alert(
-        "Cartão salvo",
-        "O pagamento com cartão ainda não foi implementado.",
-      );
-      return;
+      handleConfirmCard(review.reviewToken);
     }
   }
 
-  return (
-    <SafeAreaView style={styles.screen} edges={["top", "bottom"]}>
-      <PaymentHeader onBack={handleBack} />
+  if (isLoading || loadError || !review) {
+    return (
+      <SafeAreaView style={styles.screen} edges={["bottom", "left", "right"]}>
+        <ScreenHeader title="Pagamento" onBack={handleBack} />
 
-      <View style={styles.content}>
-        <DeliveryAddress onChange={handleChangeAddress} />
+        <View style={styles.center}>
+          {isLoading ? (
+            <ActivityIndicator size="large" color={colors.primary} />
+          ) : (
+            <>
+              <Text style={styles.message_text}>
+                {loadError ?? "Não foi possível revisar sua compra."}
+              </Text>
 
-        <View style={styles.flexSections}>
-          <View style={styles.paymentArea}>
-            <PaymentMethods selected={method} onSelect={handleSelectMethod} />
-          </View>
-
-          <View style={styles.summaryArea}>
-            <OrderSummary
-              stores={stores}
-              subtotal={subtotal}
-              delivery={delivery}
-              discount={discount}
-              total={total}
-              onCoupon={handleAddCoupon}
-            />
-          </View>
+              <Pressable
+                style={styles.retry_button}
+                onPress={reload}
+                accessibilityRole="button"
+              >
+                <Text style={styles.retry_text}>Tentar novamente</Text>
+              </Pressable>
+            </>
+          )}
         </View>
-      </View>
+      </SafeAreaView>
+    );
+  }
 
-      <PaymentFooter onConfirm={handleConfirm} />
+  return (
+    <SafeAreaView style={styles.screen} edges={["left", "right"]}>
+      <ScreenHeader title="Pagamento" onBack={handleBack} />
+
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.top_section}>
+          <DeliveryAddress
+            address={review.address}
+            onChange={handleChangeAddress}
+          />
+
+          <CheckoutIssues issues={review.issues} />
+
+          <PaymentMethods selected={method} onSelect={handleSelectMethod} />
+        </View>
+
+        <OrderSummary
+          items={review.items}
+          stores={review.stores}
+          subtotal={review.subtotal}
+          delivery={review.shipping}
+          total={review.total}
+          onCoupon={handleAddCoupon}
+        />
+      </ScrollView>
+
+      <PaymentFooter
+        onConfirm={handleConfirm}
+        isLoading={isSubmitting}
+        disabled={!review.canConfirm}
+      />
     </SafeAreaView>
   );
 }

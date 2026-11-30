@@ -1,8 +1,8 @@
-import { Platform, StyleSheet } from "react-native";
+import { StyleSheet } from "react-native";
 import {
-    colors,
-    radius,
-    spacing,
+  colors,
+  radius,
+  spacing,
 } from "../../../../../Shared/Styles/commonStyles";
 
 export const styles = StyleSheet.create({
@@ -13,10 +13,7 @@ export const styles = StyleSheet.create({
 
   content: {
     paddingHorizontal: 22,
-    paddingTop: Platform.select({
-      web: 32 + 24,
-      default: 32,
-    }),
+    paddingTop: spacing.md,
   },
 
   title: {
@@ -127,14 +124,7 @@ export const styles = StyleSheet.create({
   },
 
   footer: {
-    position: "absolute",
-    left: 0,
-    right: 0,
-    bottom: 0,
-    paddingLeft: 22,
-    paddingRight: 20,
-    gap: 30,
-    backgroundColor: colors.background,
+    gap: spacing.lg,
   },
   securityNote: {
     flexDirection: "row",

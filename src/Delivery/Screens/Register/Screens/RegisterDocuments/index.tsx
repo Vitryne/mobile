@@ -5,9 +5,14 @@ import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import type { DeliveryStackParamList } from "../../../../Types/navigation";
-import { DocumentUploadItem } from "../../Components/DocumentUploadItem";
-import { PrimaryButton } from "../../Components/PrimaryButton";
-import { RegisterHeader } from "../../Components/RegisterHeader";
+import {
+  DocumentStatus,
+  DocumentUploadItem,
+} from "../../Components/DocumentUploadItem";
+import { PrimaryButton } from "@/Shared/Components/PrimaryButton";
+import { ScreenFooter } from "@/Shared/Components/ScreenFooter";
+import { ScreenHeader } from "@/Shared/Components/ScreenHeader";
+import { StepIndicator } from "@/Shared/Components/StepIndicator";
 import { styles } from "./styles";
 
 type NavigationProps = NativeStackNavigationProp<DeliveryStackParamList>;
@@ -67,11 +72,12 @@ export function RegisterDocuments() {
 
   return (
     <View style={styles.container}>
-      <RegisterHeader currentStep={2} />
+      <ScreenHeader right={<StepIndicator currentStep={2} />} />
 
       <ScrollView
         style={commonStyles.flex_1}
         contentContainerStyle={styles.scroll_content}
+        keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
         <Text style={styles.title}>Envie seus documentos</Text>
@@ -97,13 +103,14 @@ export function RegisterDocuments() {
         </View>
       </ScrollView>
 
-      <View style={styles.footer}>
+      <ScreenFooter horizontalPadding={20}>
         <PrimaryButton
           label="Continuar"
           onPress={handleContinue}
           disabled={!isAllDocumentsSent}
+          icon="arrow-right"
         />
-      </View>
+      </ScreenFooter>
     </View>
   );
 }

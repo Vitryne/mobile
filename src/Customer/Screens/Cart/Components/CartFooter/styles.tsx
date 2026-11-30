@@ -34,7 +34,7 @@ export const styles = StyleSheet.create({
     fontWeight: "700",
     color: colors.text,
   },
-  button_wrapper: {
+  button: {
     marginTop: spacing.sm,
   },
 });

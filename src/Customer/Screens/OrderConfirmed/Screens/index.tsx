@@ -1,12 +1,14 @@
 import { Feather } from "@expo/vector-icons";
 import {
-    useNavigation,
-    useRoute,
-    type RouteProp,
+  useNavigation,
+  useRoute,
+  type RouteProp,
 } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { Alert, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+
+import { PrimaryButton } from "../../../../Shared/Components/PrimaryButton";
 import { colors } from "../../../../Shared/Styles/commonStyles";
 import type { CustomerStackParamList } from "../../../Types/navigation";
 
@@ -21,17 +23,16 @@ export function OrderConfirmed() {
   const navigation = useNavigation<Navigation>();
   const route = useRoute<ConfirmedRoute>();
 
-  const { protocol, total } = route.params;
+  const { protocol, total, orderCount } = route.params;
+
+  const isMultiple = orderCount > 1;
 
   function handleTrackOrder() {
-    Alert.alert(
-      "Acompanhar pedido",
-      "O acompanhamento do pedido ainda não foi implementado.",
-    );
+    navigation.navigate("MainTabs", { screen: "Orders" });
   }
 
   function handleContinueShopping() {
-    navigation.navigate("Home");
+    navigation.navigate("MainTabs", { screen: "Home" });
   }
 
   return (
@@ -39,34 +40,32 @@ export function OrderConfirmed() {
       <View style={styles.container}>
         <View style={styles.success_circle_outer}>
           <View style={styles.success_circle_inner}>
-            <Feather
-              name="check"
-              size={50}
-              strokeWidth={3}
-              color={colors.white}
-            />
+            <Feather name="check" size={50} color={colors.white} />
           </View>
         </View>
 
-        <Text style={styles.title}>Pedido confirmado!</Text>
-
-        <Text style={styles.description}>
-          Pagamento aprovado. A loja vai confirmar e preparar seu pedido em até
-          30 minutos.
+        <Text style={styles.title}>
+          {isMultiple ? "Pedidos confirmados!" : "Pedido confirmado!"}
         </Text>
 
-        <ConfirmedSummary protocol={protocol} total={total} />
+        <Text style={styles.description}>
+          {isMultiple
+            ? `Pagamento aprovado. Sua compra virou ${orderCount} pedidos, um por loja, e cada loja vai confirmar e preparar o seu em até 30 minutos.`
+            : "Pagamento aprovado. A loja vai confirmar e preparar seu pedido em até 30 minutos."}
+        </Text>
+
+        <ConfirmedSummary
+          protocol={protocol}
+          total={total}
+          orderCount={orderCount}
+        />
 
         <View style={styles.actions}>
-          <Pressable
-            style={styles.primary_button}
+          <PrimaryButton
+            label="Acompanhar pedido"
             onPress={handleTrackOrder}
-            accessibilityRole="button"
-          >
-            <Feather name="file-text" size={16} color={colors.white} />
-
-            <Text style={styles.primary_button_text}>Acompanhar pedido</Text>
-          </Pressable>
+            icon="file-text"
+          />
 
           <Pressable
             style={styles.secondary_button}

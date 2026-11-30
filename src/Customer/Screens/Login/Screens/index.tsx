@@ -1,23 +1,27 @@
-import { colors, commonStyles } from "@/Shared/Styles/commonStyles";
-import { AppStackParamList } from "@/Shared/Types/navigation";
-import { Feather, Octicons } from "@expo/vector-icons";
+import { Feather } from "@expo/vector-icons";
 import type { CompositeNavigationProp } from "@react-navigation/native";
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useRef } from "react";
 import {
-    Image,
-    Keyboard,
-    KeyboardAvoidingView,
-    Platform,
-    ScrollView,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Image,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  ScrollViewInstance,
+  Text,
+  TextInputInstance,
+  TouchableOpacity,
+  View,
 } from "react-native";
+import { PrimaryButton } from "../../../../Shared/Components/PrimaryButton";
+import { colors, commonStyles } from "../../../../Shared/Styles/commonStyles";
+import { AppStackParamList } from "../../../../Shared/Types/navigation";
+
 import Logo from "../../../../../assets/Images/logo.svg";
 import { FormInput } from "../../../Components/FormInput";
+import { useCustomerSession } from "../../../Context/customerSessionContext";
 import { useLogin } from "../../../Hooks/loginForm";
 import type { CustomerStackParamList } from "../../../Types/navigation";
 import { styles } from "./styles";
@@ -30,52 +34,48 @@ type LoginNavigationProp = CompositeNavigationProp<
 export function Login() {
   const form = useLogin();
   const navigation = useNavigation<LoginNavigationProp>();
+  const { loginCustomer } = useCustomerSession();
 
-  const scrollViewRef = useRef<ScrollView>(null);
-  const emailRef = useRef<TextInput>(null);
-  const passwordRef = useRef<TextInput>(null);
+  const scrollViewRef = useRef<ScrollViewInstance>(null);
+  const emailRef = useRef<TextInputInstance>(null);
+  const passwordRef = useRef<TextInputInstance>(null);
 
   async function handleLogin() {
     Keyboard.dismiss();
+
     if (!form.isFormValid || form.isSubmitting) return;
 
     const success = await form.handleSubmit();
-    if (success) {
-      console.log("login mockado ok");
-      navigation.navigate("CustomerStack", { screen: "Home" });
 
-      // email: "teste@gmail.com"
-      // password: "123456"
-    } else {
-      console.log("login mockado falhou");
+    if (success) {
+      loginCustomer(form.email);
+
+      navigation.navigate("CustomerStack", {
+        screen: "MainTabs",
+        params: { screen: "Home" },
+      });
     }
   }
 
-  function handleGoogleLogin() {
-    // Fazer no futuro
-  }
+  function handleGoogleLogin() {}
 
   function handleGoToRegister() {
     navigation.navigate("RegisterPersonalData");
   }
 
   function handleGoToDelivery() {
-    navigation.navigate("DeliveryStack", { screen: "Login" });
+    navigation.navigate("DeliveryStack", {
+      screen: "Login",
+    });
   }
 
   return (
     <View style={commonStyles.screen}>
       <View style={styles.header}>
-        <View style={styles.logo_row}>
-          <Logo width={159} height={28} color={colors.text} />
-
-          <View style={styles.badge}>
-            <Feather name={"truck"} size={15} color={colors.primary} />
-            <Text style={styles.badge_text}>CONSUMIDOR</Text>
-          </View>
-        </View>
+        <Logo width={159} height={28} color={colors.text} />
 
         <Text style={styles.title}>Olá, de novo.</Text>
+
         <Text style={styles.subtitle}>
           Sentimos sua falta. Precisando de um look novo?
         </Text>
@@ -93,10 +93,9 @@ export function Login() {
           showsVerticalScrollIndicator={false}
         >
           <FormInput
-            ref={"emailRef"}
+            ref={emailRef}
             label="E-mail"
-            required
-            placeholder="email@vitryne.com"
+            placeholder="vitryne@email.com"
             value={form.email}
             onChangeText={form.setEmail}
             isValid={form.isEmailValid}
@@ -107,38 +106,39 @@ export function Login() {
             onSubmitEditing={() => passwordRef.current?.focus()}
           />
 
-          <FormInput
-            ref={passwordRef}
-            label="Senha"
-            required
-            isPassword
-            placeholder="Senha"
-            value={form.password}
-            onChangeText={form.setPassword}
-            isValid={form.isPasswordValid}
-            returnKeyType="done"
-            blurOnSubmit={false}
-            onSubmitEditing={handleLogin}
-          />
+          <View style={styles.password_field}>
+            <FormInput
+              ref={passwordRef}
+              label="Senha"
+              isPassword
+              placeholder="Digite sua senha"
+              value={form.password}
+              onChangeText={form.setPassword}
+              isValid={form.isPasswordValid}
+              returnKeyType="done"
+              blurOnSubmit={false}
+              onSubmitEditing={handleLogin}
+            />
+          </View>
+
+          {form.errorMessage ? (
+            <Text style={styles.error_text}>{form.errorMessage}</Text>
+          ) : null}
 
           <TouchableOpacity style={styles.forgot_password_link}>
             <Text style={styles.forgot_password_text}>Esqueci minha senha</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity
-            style={[
-              styles.submit_button,
-              (!form.isFormValid || form.isSubmitting) &&
-                styles.submit_button_disabled,
-            ]}
-            activeOpacity={0.8}
-            disabled={!form.isFormValid || form.isSubmitting}
+          <PrimaryButton
+            label={form.isSubmitting ? "Entrando..." : "Entrar"}
             onPress={handleLogin}
-          >
-            <Text style={styles.submit_button_text}>
-              {form.isSubmitting ? "Entrando..." : "Entrar"}
-            </Text>
-          </TouchableOpacity>
+            disabled={!form.isFormValid || form.isSubmitting}
+            style={
+              form.isFormValid && !form.isSubmitting
+                ? styles.submit_shadow
+                : undefined
+            }
+          />
 
           <View style={styles.divider_row}>
             <View style={styles.divider_line} />
@@ -161,8 +161,9 @@ export function Login() {
 
           <View style={styles.signup_row}>
             <Text style={styles.signup_text}>Novo por aqui? </Text>
+
             <TouchableOpacity onPress={handleGoToRegister}>
-              <Text style={styles.signup_link}>Quero ser consumidor</Text>
+              <Text style={styles.signup_link}>Criar conta</Text>
             </TouchableOpacity>
           </View>
         </ScrollView>
@@ -173,7 +174,8 @@ export function Login() {
           onPress={handleGoToDelivery}
           style={styles.client_login_row}
         >
-          <Octicons name={"person"} size={20} color={colors.textMuted} />
+          <Feather name="truck" size={14} color={colors.textMuted} />
+
           <Text style={styles.client_login_text}>Entrar como entregador</Text>
         </TouchableOpacity>
       </View>

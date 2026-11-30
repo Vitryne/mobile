@@ -1,21 +1,16 @@
 import { StyleSheet } from "react-native";
 import { SEARCH_AREA_HEIGHT } from "../../../../../Customer/Hooks/useRevealOnScrollUp";
 import {
-    colors,
-    radius,
-    spacing,
+  colors,
+  radius,
+  spacing,
 } from "../../../../../Shared/Styles/commonStyles";
 
 export const SCREEN_PADDING = 22;
-export const PRODUCT_GAP = 12;
 
-const softShadow = {
-  shadowColor: "#000000",
-  shadowOffset: { width: 0, height: 2 },
-  shadowOpacity: 0.06,
-  shadowRadius: 8,
-  elevation: 2,
-} as const;
+const SHADOW_SPACE = spacing.sm + spacing.xs;
+export const PRODUCT_GAP = 12;
+export const BANNER_GAP = 12;
 
 export const styles = StyleSheet.create({
   container: {
@@ -99,6 +94,8 @@ export const styles = StyleSheet.create({
   banner_section: {
     marginTop: SCREEN_PADDING,
     paddingHorizontal: SCREEN_PADDING,
+    // A lista invade o padding direito pelo tamanho do espaço entre cards
+    overflow: "visible",
   },
 
   banner_card: {
@@ -141,17 +138,8 @@ export const styles = StyleSheet.create({
     color: colors.white,
   },
 
-  banner_footer: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-
-  banner_footer_side: {
-    flex: 1,
-    alignItems: "flex-start",
-  },
-
   banner_button: {
+    alignSelf: "flex-start",
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
@@ -167,9 +155,15 @@ export const styles = StyleSheet.create({
     color: colors.white,
   },
 
+  // Alinhado ao centro do botão "Ver agora" (34px, a spacing.md do fundo)
   banner_dots: {
+    position: "absolute",
+    left: SCREEN_PADDING,
+    bottom: spacing.md,
+    height: 34,
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "center",
     gap: spacing.xs,
   },
 
@@ -213,70 +207,37 @@ export const styles = StyleSheet.create({
     color: colors.primary,
   },
 
+  store_list: {
+    marginVertical: -SHADOW_SPACE,
+  },
+
   store_list_content: {
     paddingHorizontal: SCREEN_PADDING,
+    paddingVertical: SHADOW_SPACE,
     gap: spacing.md,
   },
 
-  store_card: {
-    width: 176,
-    padding: spacing.sm,
-    borderRadius: 20,
-    backgroundColor: colors.white,
-    ...softShadow,
+  stores_feedback: {
+    minHeight: 96,
+    paddingHorizontal: SCREEN_PADDING,
+    gap: spacing.sm,
+    alignItems: "flex-start",
+    justifyContent: "center",
   },
 
-  store_image: {
-    height: 96,
-    padding: spacing.sm,
-    borderRadius: 14,
-    overflow: "hidden",
+  products_feedback: {
+    paddingHorizontal: SCREEN_PADDING,
+    gap: spacing.sm,
     alignItems: "flex-start",
   },
 
-  store_image_radius: {
-    borderRadius: 14,
-  },
-
-  store_tag: {
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 3,
-    borderRadius: radius.full,
-    backgroundColor: colors.white,
-  },
-
-  store_tag_text: {
-    fontSize: 9,
-    fontWeight: "700",
-    letterSpacing: 0.4,
-    color: colors.text,
-  },
-
-  store_name: {
-    marginTop: spacing.sm,
+  products_message: {
     fontSize: 13,
-    fontWeight: "700",
-    color: colors.text,
-  },
-
-  store_meta: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing.xs,
-    marginTop: spacing.xs,
-    marginBottom: spacing.xs,
-  },
-
-  store_meta_text: {
-    fontSize: 11,
     color: colors.textMuted,
   },
 
-  store_meta_dot: {
-    width: 4,
-    height: 4,
-    borderRadius: radius.full,
-    backgroundColor: colors.textMuted,
+  products_message_error: {
+    color: colors.danger,
   },
 
   product_grid: {

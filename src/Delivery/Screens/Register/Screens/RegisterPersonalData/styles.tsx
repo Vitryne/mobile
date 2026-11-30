@@ -1,5 +1,5 @@
 import { StyleSheet } from "react-native";
-import { colors } from "../../../../../Shared/Styles/commonStyles";
+import { colors, spacing } from "../../../../../Shared/Styles/commonStyles";
 
 export const styles = StyleSheet.create({
   container: {
@@ -9,8 +9,8 @@ export const styles = StyleSheet.create({
   scroll_content: {
     flexGrow: 1,
     paddingHorizontal: 20,
-    paddingTop: 90,
-    paddingBottom: 140,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.lg,
   },
   title: {
     fontSize: 24,
@@ -42,15 +42,5 @@ export const styles = StyleSheet.create({
     marginTop: 6,
     fontSize: 11,
     color: colors.description,
-  },
-  footer: {
-    position: "absolute",
-    left: 0,
-    right: 0,
-    bottom: 0,
-    paddingHorizontal: 20,
-    paddingTop: 12,
-    paddingBottom: 20,
-    backgroundColor: colors.background,
   },
 });

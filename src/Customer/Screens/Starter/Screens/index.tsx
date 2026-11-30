@@ -2,16 +2,16 @@ import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { LinearGradient } from "expo-linear-gradient";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-    FlatList,
-    Image,
-    LayoutChangeEvent,
-    ListRenderItemInfo,
-    Text,
-    useWindowDimensions,
-    View,
-    ViewToken,
+  FlatList,
+  Image,
+  LayoutChangeEvent,
+  ListRenderItemInfo,
+  ListViewToken,
+  Text,
+  useWindowDimensions,
+  View,
 } from "react-native";
-import { PrimaryButton } from "../../../Components/PrimaryButton";
+import { PrimaryButton } from "../../../../Shared/Components/PrimaryButton";
 import { SecundaryButton } from "../../../Components/SecundaryButton";
 
 import { CustomerStackParamList } from "../../../Types/navigation";
@@ -38,7 +38,7 @@ export function Starter({ navigation }: Props) {
   }).current;
 
   const onViewableItemsChanged = useRef(
-    ({ viewableItems }: { viewableItems: ViewToken[] }) => {
+    ({ viewableItems }: { viewableItems: ListViewToken[] }) => {
       if (viewableItems.length > 0 && viewableItems[0].index !== null) {
         setActiveIndex(viewableItems[0].index as number);
       }
@@ -57,7 +57,10 @@ export function Starter({ navigation }: Props) {
   useEffect(() => {
     const timer = setTimeout(() => {
       const nextIndex = (activeIndex + 1) % SLIDES.length;
-      listRef.current?.scrollToIndex({ index: nextIndex, animated: true });
+      listRef.current?.scrollToIndex({
+        index: nextIndex,
+        animated: true,
+      });
     }, AUTO_PLAY_INTERVAL_MS);
 
     return () => clearTimeout(timer);

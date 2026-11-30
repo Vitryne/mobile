@@ -1,10 +1,18 @@
 import { useNavigation } from "@react-navigation/native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useEffect, useRef, useState } from "react";
-import { Keyboard, Platform, ScrollView, TextInput } from "react-native";
+import {
+  Keyboard,
+  Platform,
+  ScrollViewInstance,
+  TextInputInstance,
+} from "react-native";
 import { Bank } from "../Screens/Register/Screens/RegisterBankAccount/banks";
+import { DeliveryStackParamList } from "../Types/navigation";
 
 export function useBankAccountForm() {
-  const navigation = useNavigation();
+  const navigation =
+    useNavigation<NativeStackNavigationProp<DeliveryStackParamList>>();
 
   const [bankCode, setBankCode] = useState("");
   const [bankName, setBankName] = useState("");
@@ -12,9 +20,9 @@ export function useBankAccountForm() {
   const [account, setAccount] = useState("");
   const [pixKey, setPixKey] = useState("");
 
-  const scrollViewRef = useRef<ScrollView>(null);
-  const accountRef = useRef<TextInput>(null);
-  const pixKeyRef = useRef<TextInput>(null);
+  const scrollViewRef = useRef<ScrollViewInstance>(null);
+  const accountRef = useRef<TextInputInstance>(null);
+  const pixKeyRef = useRef<TextInputInstance>(null);
 
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
   const isBankValid = bankCode.length > 0;
@@ -80,7 +88,7 @@ export function useBankAccountForm() {
       pixKey: pixKey.trim(),
     });
 
-    navigation.navigate("RegisterSuccess");
+    navigation.navigate("Login");
   }
 
   return {

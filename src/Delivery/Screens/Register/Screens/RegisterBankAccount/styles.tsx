@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
   scroll_content: {
     paddingHorizontal: spacing.lg,
     paddingBottom: spacing.xl,
-    paddingTop: 150,
+    paddingTop: spacing.md,
   },
   title: {
     fontSize: 26,
@@ -65,14 +65,6 @@ export const styles = StyleSheet.create({
     color: colors.textMuted,
     marginTop: spacing.md,
     lineHeight: 18,
-  },
-  footer: {
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.md,
-  },
-  backdrop: {
-    flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.4)",
   },
   sheet: {
     maxHeight: "60%",

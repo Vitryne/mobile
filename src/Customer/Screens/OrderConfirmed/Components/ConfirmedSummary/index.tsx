@@ -6,11 +6,14 @@ import { styles } from "./styles";
 export default function ConfirmedSummary({
   protocol,
   total,
+  orderCount,
 }: OrderConfirmedSummaryProps) {
   return (
     <View style={styles.container}>
       <View style={styles.info}>
-        <Text style={styles.label}>PROTOCOLO</Text>
+        <Text style={styles.label}>
+          {orderCount > 1 ? "PROTOCOLOS" : "PROTOCOLO"}
+        </Text>
         <Text style={styles.value}>{protocol}</Text>
       </View>
 

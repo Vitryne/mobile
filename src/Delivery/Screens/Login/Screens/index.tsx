@@ -1,27 +1,27 @@
 import { colors, commonStyles } from "@/Shared/Styles/commonStyles";
+import { PrimaryButton } from "@/Shared/Components/PrimaryButton";
 import { Feather, Octicons } from "@expo/vector-icons";
 import type { CompositeNavigationProp } from "@react-navigation/native";
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useRef } from "react";
 import {
-    Image,
-    Keyboard,
-    KeyboardAvoidingView,
-    Platform,
-    ScrollView,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Image,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  ScrollViewInstance,
+  Text,
+  TextInputInstance,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import Logo from "../../../../../assets/Images/logo.svg";
 import { FormInput } from "../../../Components/FormInput";
 import { useLogin } from "../../../Hooks/loginForm";
-import type {
-    AppStackParamList,
-    DeliveryStackParamList,
-} from "../../../Types/navigation";
+import type { AppStackParamList } from "@/Shared/Types/navigation";
+import type { DeliveryStackParamList } from "../../../Types/navigation";
 import { styles } from "./styles";
 
 type LoginNavigationProp = CompositeNavigationProp<
@@ -33,9 +33,9 @@ export function Login() {
   const form = useLogin();
   const navigation = useNavigation<LoginNavigationProp>();
 
-  const scrollViewRef = useRef<ScrollView>(null);
-  const emailRef = useRef<TextInput>(null);
-  const passwordRef = useRef<TextInput>(null);
+  const scrollViewRef = useRef<ScrollViewInstance>(null);
+  const emailRef = useRef<TextInputInstance>(null);
+  const passwordRef = useRef<TextInputInstance>(null);
 
   async function handleLogin() {
     Keyboard.dismiss();
@@ -123,20 +123,11 @@ export function Login() {
             <Text style={styles.forgot_password_text}>Esqueci minha senha</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity
-            style={[
-              styles.submit_button,
-              (!form.isFormValid || form.isSubmitting) &&
-                styles.submit_button_disabled,
-            ]}
-            activeOpacity={0.8}
-            disabled={!form.isFormValid || form.isSubmitting}
+          <PrimaryButton
+            label={form.isSubmitting ? "Entrando..." : "Entrar"}
             onPress={handleLogin}
-          >
-            <Text style={styles.submit_button_text}>
-              {form.isSubmitting ? "Entrando..." : "Entrar"}
-            </Text>
-          </TouchableOpacity>
+            disabled={!form.isFormValid || form.isSubmitting}
+          />
 
           <View style={styles.divider_row}>
             <View style={styles.divider_line} />

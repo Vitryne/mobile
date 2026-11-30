@@ -11,6 +11,8 @@ export const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: radius.full,
+  },
+  avatar_placeholder: {
     backgroundColor: colors.primarySoft,
     alignItems: "center",
     justifyContent: "center",
@@ -29,14 +31,16 @@ export const styles = StyleSheet.create({
     fontWeight: "700",
     color: colors.text,
   },
-  meta_row: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
-  },
-  meta_text: {
+  details: {
     fontSize: 12,
     color: colors.textMuted,
+  },
+  details_placeholder: {
+    width: 120,
+    height: 10,
+    marginTop: 4,
+    borderRadius: radius.full,
+    backgroundColor: colors.border,
   },
   status: {
     paddingHorizontal: 10,
@@ -54,5 +58,11 @@ export const styles = StyleSheet.create({
   },
   status_text_closed: {
     color: colors.danger,
+  },
+  status_placeholder: {
+    width: 64,
+    height: 22,
+    borderRadius: radius.full,
+    backgroundColor: colors.border,
   },
 });

@@ -1,5 +1,9 @@
 import { StyleSheet } from "react-native";
-import { colors, radius } from "../../../../../Shared/Styles/commonStyles";
+import {
+  colors,
+  radius,
+  spacing,
+} from "../../../../../Shared/Styles/commonStyles";
 
 export const styles = StyleSheet.create({
   container: {
@@ -9,8 +13,8 @@ export const styles = StyleSheet.create({
   scrollContent: {
     flexGrow: 1,
     paddingHorizontal: 20,
-    paddingTop: 90,
-    paddingBottom: 32,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.lg,
   },
   title: {
     fontSize: 24,
@@ -72,29 +76,29 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "flex-start",
     marginTop: 2,
-    marginBottom: 36,
   },
   checkCircle: {
-    width: 17,
-    height: 17,
-    borderRadius: 9,
+    width: 16,
+    height: 16,
+    borderRadius: radius.full,
     backgroundColor: colors.primary,
     alignItems: "center",
     justifyContent: "center",
-    marginRight: 8,
-    marginTop: 1,
+    marginRight: spacing.sm,
   },
   termsText: {
     flex: 1,
     fontSize: 10,
-    lineHeight: 14,
+    lineHeight: 16,
     color: colors.textMuted,
   },
   link: {
     color: colors.primary,
     textDecorationLine: "underline",
   },
-  buttonContainer: {
-    marginTop: "auto",
+  error_text: {
+    color: colors.danger,
+    fontSize: 12,
+    textAlign: "center",
   },
 });

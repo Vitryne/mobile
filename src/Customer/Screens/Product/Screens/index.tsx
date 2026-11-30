@@ -1,6 +1,15 @@
-import { commonStyles } from "@/Shared/Styles/commonStyles";
-import { ScrollView, View } from "react-native";
+import { AppRefreshControl } from "@/Shared/Components/AppRefreshControl";
+import { useRefresh } from "@/Shared/Hooks/useRefresh";
+import { colors, commonStyles } from "@/Shared/Styles/commonStyles";
+import {
+  ActivityIndicator,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { useProduct } from "../../../Hooks/useProduct";
+import { CartFeedbackSheet } from "../Components/CartFeedbackSheet";
 import { ProductDelivery } from "../Components/ProductDelivery";
 import { ProductDescription } from "../Components/ProductDescription";
 import { ProductFooter } from "../Components/ProductFooter";
@@ -16,20 +25,60 @@ export function Product() {
   const {
     product,
     images,
+    isLoading,
+    errorMessage,
     selectedImage,
     setSelectedImage,
     selectedSize,
     setSelectedSize,
+    lowStockMessage,
     isFavorite,
     cartCount,
+    isAddingToCart,
+    handleReload,
+    handleRefresh,
     handleBack,
     handleToggleFavorite,
     handleGoToStore,
     handleGoToCart,
+    cartFeedback,
+    handleCloseCartFeedback,
     handleOpenSizeTable,
     handleOpenDelivery,
     handleAddToCart,
   } = useProduct();
+
+  const { refreshing, onRefresh } = useRefresh(handleRefresh);
+
+  if (isLoading) {
+    return (
+      <View style={[commonStyles.screen, styles.center]}>
+        <ActivityIndicator size="large" color={colors.primary} />
+      </View>
+    );
+  }
+
+  if (!product) {
+    return (
+      <View style={[commonStyles.screen, styles.center]}>
+        <Text style={styles.error_text}>
+          {errorMessage ?? "Não foi possível carregar o produto."}
+        </Text>
+
+        <TouchableOpacity
+          style={styles.retry_button}
+          activeOpacity={0.8}
+          onPress={handleReload}
+        >
+          <Text style={styles.retry_text}>Tentar novamente</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity activeOpacity={0.8} onPress={handleBack}>
+          <Text style={styles.back_text}>Voltar</Text>
+        </TouchableOpacity>
+      </View>
+    );
+  }
 
   return (
     <View style={commonStyles.screen}>
@@ -42,7 +91,12 @@ export function Product() {
         onGoToCart={handleGoToCart}
       />
 
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <AppRefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        }
+      >
         <ProductGallery
           images={images}
           selectedIndex={selectedImage}
@@ -50,14 +104,14 @@ export function Product() {
         />
 
         <View style={styles.sheet}>
-          <ProductStore store={product.store} />
+          <ProductStore store={product.store} onPress={handleGoToStore} />
 
           <ProductInfo product={product} />
 
           <ProductSizes
             sizes={product.sizes}
             selectedSize={selectedSize}
-            lowStockMessage={product.lowStockMessage}
+            lowStockMessage={lowStockMessage}
             onSelect={setSelectedSize}
             onOpenSizeTable={handleOpenSizeTable}
           />
@@ -76,10 +130,17 @@ export function Product() {
       </ScrollView>
 
       <ProductFooter
-        price={product.price}
+        price={`${product.price}${product.priceCents}`}
         isFavorite={isFavorite}
+        isAdding={isAddingToCart}
         onToggleFavorite={handleToggleFavorite}
         onAddToCart={handleAddToCart}
+      />
+
+      <CartFeedbackSheet
+        feedback={cartFeedback}
+        onClose={handleCloseCartFeedback}
+        onGoToCart={handleGoToCart}
       />
     </View>
   );

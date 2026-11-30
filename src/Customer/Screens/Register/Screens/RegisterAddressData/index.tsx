@@ -3,20 +3,31 @@ import { RouteProp, useNavigation, useRoute } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useEffect, useRef, useState } from "react";
 import {
-    Keyboard,
-    KeyboardAvoidingView,
-    Platform,
-    ScrollView,
-    Text,
-    TextInput,
-    View,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  ScrollViewInstance,
+  Text,
+  TextInputInstance,
+  View,
 } from "react-native";
 import { FormInput } from "../../../../Components/FormInput";
-import { PrimaryButton } from "../../../../Components/PrimaryButton";
+import { SelectField } from "../../../../Components/SelectField";
+import { BRAZIL_STATES } from "../../../../Data/brazilStates";
 import { useAddressForm } from "../../../../Hooks/addressForm";
 import { CustomerStackParamList } from "../../../../Types/navigation";
-import { RegisterHeader } from "../../Components/RegisterHeader";
+import { PrimaryButton } from "@/Shared/Components/PrimaryButton";
+import { ScreenFooter } from "@/Shared/Components/ScreenFooter";
+import { ScreenHeader } from "@/Shared/Components/ScreenHeader";
+import { StepIndicator } from "@/Shared/Components/StepIndicator";
 import { styles } from "./styles";
+
+const STATE_OPTIONS = BRAZIL_STATES.map((state) => ({
+  value: state.uf,
+  label: state.uf,
+  description: state.name,
+}));
 
 export function RegisterAddressData() {
   const route =
@@ -25,18 +36,17 @@ export function RegisterAddressData() {
   const { fullName, cpf, email, initialAddress, editMode } = route.params;
   const form = useAddressForm(initialAddress);
 
-  const scrollViewRef = useRef<ScrollView>(null);
+  const scrollViewRef = useRef<ScrollViewInstance>(null);
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
   const navigation =
     useNavigation<NativeStackNavigationProp<CustomerStackParamList>>();
 
-  const cepRef = useRef<TextInput>(null);
-  const cityRef = useRef<TextInput>(null);
-  const stateRef = useRef<TextInput>(null);
-  const streetRef = useRef<TextInput>(null);
-  const numberRef = useRef<TextInput>(null);
-  const neighborhoodRef = useRef<TextInput>(null);
-  const complementRef = useRef<TextInput>(null);
+  const cepRef = useRef<TextInputInstance>(null);
+  const cityRef = useRef<TextInputInstance>(null);
+  const streetRef = useRef<TextInputInstance>(null);
+  const numberRef = useRef<TextInputInstance>(null);
+  const neighborhoodRef = useRef<TextInputInstance>(null);
+  const complementRef = useRef<TextInputInstance>(null);
 
   useEffect(() => {
     const showEvent =
@@ -84,7 +94,7 @@ export function RegisterAddressData() {
 
   return (
     <View style={styles.container}>
-      <RegisterHeader currentStep={3} />
+      <ScreenHeader right={<StepIndicator currentStep={3} />} />
 
       <KeyboardAvoidingView
         style={commonStyles.flex_1}
@@ -133,30 +143,26 @@ export function RegisterAddressData() {
                 ref={cityRef}
                 label="Cidade"
                 required
-                placeholder="Av. Brasil"
+                placeholder="Digite sua cidade"
                 value={form.values.city}
                 onChangeText={(value) => form.handleChangeField("city", value)}
                 isValid={form.isCityValid}
                 returnKeyType="next"
                 blurOnSubmit={false}
-                onSubmitEditing={() => stateRef.current?.focus()}
+                onSubmitEditing={() => streetRef.current?.focus()}
               />
             </View>
 
-            <View style={{ width: 70 }}>
-              <FormInput
-                ref={stateRef}
+            <View style={{ width: 88 }}>
+              <SelectField
                 label="UF"
                 required
                 placeholder="UF"
+                sheetTitle="Selecione o estado"
+                options={STATE_OPTIONS}
                 value={form.values.state}
-                onChangeText={(value) => form.handleChangeField("state", value)}
+                onChange={(value) => form.handleChangeField("state", value)}
                 isValid={form.isStateValid}
-                autoCapitalize="characters"
-                maxLength={2}
-                returnKeyType="next"
-                blurOnSubmit={false}
-                onSubmitEditing={() => streetRef.current?.focus()}
               />
             </View>
           </View>
@@ -165,7 +171,7 @@ export function RegisterAddressData() {
             ref={streetRef}
             label="Endereço"
             required
-            placeholder="Av. Brasil"
+            placeholder="Rua ou avenida"
             value={form.values.street}
             onChangeText={(value) => form.handleChangeField("street", value)}
             isValid={form.isStreetValid}
@@ -222,15 +228,15 @@ export function RegisterAddressData() {
             returnKeyType="done"
             onSubmitEditing={() => Keyboard.dismiss()}
           />
-
-          <View style={{ marginTop: 24 }}>
-            <PrimaryButton
-              label={editMode ? "Salvar alterações" : "Continuar"}
-              onPress={handleContinue}
-              disabled={!form.isFormValid}
-            />
-          </View>
         </ScrollView>
+
+        <ScreenFooter horizontalPadding={20}>
+          <PrimaryButton
+            label={editMode ? "Salvar alterações" : "Continuar"}
+            onPress={handleContinue}
+            disabled={!form.isFormValid}
+          />
+        </ScreenFooter>
       </KeyboardAvoidingView>
     </View>
   );

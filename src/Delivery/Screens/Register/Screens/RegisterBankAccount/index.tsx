@@ -1,11 +1,11 @@
-import { colors, commonStyles } from "@/Shared/Styles/commonStyles";
+import { BottomSheetModal } from "@/Shared/Components/BottomSheetModal";
+import { colors, commonStyles, spacing } from "@/Shared/Styles/commonStyles";
 import { Feather } from "@expo/vector-icons";
 import { useState } from "react";
 import {
   FlatList,
   Keyboard,
   KeyboardAvoidingView,
-  Modal,
   Platform,
   Pressable,
   ScrollView,
@@ -14,8 +14,10 @@ import {
 } from "react-native";
 import { FormInput } from "../../../../Components/FormInput";
 import { useBankAccountForm } from "../../../../Hooks/useBankAccountForm";
-import { PrimaryButton } from "../../Components/PrimaryButton";
-import { RegisterHeader } from "../../Components/RegisterHeader";
+import { PrimaryButton } from "@/Shared/Components/PrimaryButton";
+import { ScreenFooter } from "@/Shared/Components/ScreenFooter";
+import { ScreenHeader } from "@/Shared/Components/ScreenHeader";
+import { StepIndicator } from "@/Shared/Components/StepIndicator";
 import { BANKS } from "./banks";
 import { styles } from "./styles";
 
@@ -35,7 +37,6 @@ export function RegisterBankAccount() {
     scrollViewRef,
     accountRef,
     pixKeyRef,
-    isKeyboardVisible,
     handleSelectBank,
     handleFinish,
     focusAccount,
@@ -46,7 +47,7 @@ export function RegisterBankAccount() {
 
   return (
     <View style={styles.container}>
-      <RegisterHeader currentStep={4} />
+      <ScreenHeader right={<StepIndicator currentStep={4} />} />
 
       <KeyboardAvoidingView
         style={commonStyles.flex_1}
@@ -131,58 +132,49 @@ export function RegisterBankAccount() {
             A conta precisa estar no mesmo CPF informado no passo 1.
           </Text>
         </ScrollView>
-      </KeyboardAvoidingView>
 
-      {!isKeyboardVisible && (
-        <View style={styles.footer}>
+        <ScreenFooter horizontalPadding={spacing.lg}>
           <PrimaryButton
             label="Concluir Cadastro"
             onPress={handleFinish}
             disabled={!isFormValid}
+            icon="arrow-right"
           />
-        </View>
-      )}
+        </ScreenFooter>
+      </KeyboardAvoidingView>
 
-      <Modal
+      <BottomSheetModal
         visible={isBankModalOpen}
-        transparent
-        animationType="slide"
-        onRequestClose={() => setIsBankModalOpen(false)}
+        onClose={() => setIsBankModalOpen(false)}
+        sheetStyle={styles.sheet}
       >
-        <Pressable
-          style={styles.backdrop}
-          onPress={() => setIsBankModalOpen(false)}
+        <Text style={styles.sheet_title}>Selecione o banco</Text>
+
+        <FlatList
+          data={BANKS}
+          keyExtractor={(item) => item.code}
+          renderItem={({ item }) => {
+            const isSelected = bankName === item.name;
+
+            return (
+              <Pressable
+                style={[styles.option, isSelected && styles.option_selected]}
+                onPress={() => {
+                  handleSelectBank(item);
+                  setIsBankModalOpen(false);
+                }}
+              >
+                <Text style={styles.option_code}>{item.code}</Text>
+                <Text style={styles.option_name}>{item.name}</Text>
+
+                {isSelected && (
+                  <Feather name="check" size={20} color={colors.primary} />
+                )}
+              </Pressable>
+            );
+          }}
         />
-
-        <View style={styles.sheet}>
-          <Text style={styles.sheet_title}>Selecione o banco</Text>
-
-          <FlatList
-            data={BANKS}
-            keyExtractor={(item) => item.code}
-            renderItem={({ item }) => {
-              const isSelected = bankName === item.name;
-
-              return (
-                <Pressable
-                  style={[styles.option, isSelected && styles.option_selected]}
-                  onPress={() => {
-                    handleSelectBank(item);
-                    setIsBankModalOpen(false);
-                  }}
-                >
-                  <Text style={styles.option_code}>{item.code}</Text>
-                  <Text style={styles.option_name}>{item.name}</Text>
-
-                  {isSelected && (
-                    <Feather name="check" size={20} color={colors.primary} />
-                  )}
-                </Pressable>
-              );
-            }}
-          />
-        </View>
-      </Modal>
+      </BottomSheetModal>
     </View>
   );
 }

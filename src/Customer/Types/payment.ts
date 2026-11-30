@@ -1,17 +1,20 @@
-import type { CartStore } from "../Hooks/useCart";
+import type {
+  CheckoutIssue,
+  CheckoutReviewItem,
+  CheckoutReviewStore,
+} from "./checkout";
 
 export type PaymentMethod = "pix" | "savedCard" | "newCard";
 
 export type DeliveryAddressProps = {
+  address?: string;
   onChange: () => void;
-};
-
-export type PaymentHeaderProps = {
-  onBack: () => void;
 };
 
 export type PaymentFooterProps = {
   onConfirm: () => void;
+  isLoading?: boolean;
+  disabled?: boolean;
 };
 
 export type PaymentMethodsProps = {
@@ -20,10 +23,14 @@ export type PaymentMethodsProps = {
 };
 
 export type OrderSummaryProps = {
-  stores: CartStore[];
+  items: CheckoutReviewItem[];
+  stores: CheckoutReviewStore[];
   subtotal: number;
   delivery: number;
-  discount: number;
   total: number;
   onCoupon: () => void;
+};
+
+export type CheckoutIssuesProps = {
+  issues: CheckoutIssue[];
 };

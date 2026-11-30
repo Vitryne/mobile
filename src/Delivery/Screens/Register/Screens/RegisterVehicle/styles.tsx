@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
   scroll_content: {
     paddingHorizontal: spacing.lg,
     paddingBottom: spacing.xl,
-    paddingTop: 130,
+    paddingTop: spacing.md,
   },
   title: {
     fontSize: 26,
@@ -117,10 +117,5 @@ export const styles = StyleSheet.create({
   option_label_selected: {
     color: colors.primary,
     fontWeight: "600",
-  },
-  footer: {
-    paddingHorizontal: spacing.lg,
-    paddingBottom: spacing.lg,
-    paddingTop: spacing.sm,
   },
 });

@@ -1,12 +1,23 @@
 import { Feather } from "@expo/vector-icons";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { colors } from "../../../../../Shared/Styles/commonStyles";
-import { PrimaryButton } from "../../../../Components/PrimaryButton";
+import {
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  TextInputInstance,
+  View,
+} from "react-native";
+import {
+  colors,
+  commonStyles,
+} from "../../../../../Shared/Styles/commonStyles";
 import { CustomerStackParamList } from "../../../../Types/navigation";
-import { RegisterHeader } from "../../Components/RegisterHeader";
+import { PrimaryButton } from "@/Shared/Components/PrimaryButton";
+import { ScreenFooter } from "@/Shared/Components/ScreenFooter";
+import { ScreenHeader } from "@/Shared/Components/ScreenHeader";
+import { StepIndicator } from "@/Shared/Components/StepIndicator";
 import { styles } from "./styles";
 
 const CODE_LENGTH = 6;
@@ -31,8 +42,7 @@ function formatSeconds(totalSeconds: number) {
 
 export function RegisterAuthenticator({ navigation, route }: Props) {
   const { fullName, cpf, email } = route.params;
-  const inputRef = useRef<TextInput>(null);
-  const insets = useSafeAreaInsets();
+  const inputRef = useRef<TextInputInstance>(null);
 
   const [code, setCode] = useState("");
   const [isFocused, setIsFocused] = useState(false);
@@ -122,9 +132,14 @@ export function RegisterAuthenticator({ navigation, route }: Props) {
 
   return (
     <View style={styles.container}>
-      <RegisterHeader currentStep={2} />
+      <ScreenHeader right={<StepIndicator currentStep={2} />} />
 
-      <View style={styles.content}>
+      <ScrollView
+        style={commonStyles.flex_1}
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
         <Text style={styles.title}>Confirme que é você.</Text>
         <Text style={styles.subtitle}>
           Passo 2 de 4 · Validação de dois fatores
@@ -220,14 +235,13 @@ export function RegisterAuthenticator({ navigation, route }: Props) {
             )}
           </View>
         )}
-      </View>
+      </ScrollView>
 
-      <View style={[styles.footer, { paddingBottom: insets.bottom + 30 }]}>
+      <ScreenFooter horizontalPadding={22} style={styles.footer}>
         <PrimaryButton
           label="Verificar e continuar"
           onPress={handleVerify}
           disabled={!canVerify}
-          icon={<Feather name="arrow-right" size={18} color="#FFFFFF" />}
         />
 
         <View style={styles.securityNote}>
@@ -236,7 +250,7 @@ export function RegisterAuthenticator({ navigation, route }: Props) {
             Seus documentos são criptografados e usados só para verificação.
           </Text>
         </View>
-      </View>
+      </ScreenFooter>
     </View>
   );
 }

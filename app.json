@@ -4,7 +4,7 @@
     "slug": "vitryne-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/Images/logo.svg",
+    "icon": "./assets/Images/splash-logo.png",
     "scheme": "vitrynemobile",
     "userInterfaceStyle": "automatic",
     "ios": {
@@ -12,13 +12,11 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#7E22BC",
+        "foregroundImage": "./assets/Images/splash-logo.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.vitrynemobile"
+      "package": "com.vitryne.mobile"
     },
     "web": {
       "output": "single",
@@ -28,17 +26,23 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "android": {
-            "image": "./assets/images/splash-icon.png",
-            "imageWidth": 76
-          }
+          "backgroundColor": "#7E22BC",
+          "image": "./assets/Images/splash-logo.png",
+          "imageWidth": 260,
+          "resizeMode": "contain"
         }
       ],
       "expo-image",
       "expo-font",
       "expo-status-bar",
-      "expo-web-browser"
+      "expo-web-browser",
+      "expo-secure-store",
+      [
+        "expo-build-properties",
+        {
+          "android": { "usesCleartextTraffic": false }
+        }
+      ]
     ],
     "experiments": {
       "reactCompiler": true

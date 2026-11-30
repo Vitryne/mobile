@@ -1,34 +1,39 @@
 import { commonStyles } from "@/Shared/Styles/commonStyles";
 import { useNavigation } from "@react-navigation/native";
-import { useEffect, useRef, useState } from "react";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { useEffect, useRef } from "react";
 import {
   Keyboard,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
+  ScrollViewInstance,
   Text,
-  TextInput,
+  TextInputInstance,
   View,
 } from "react-native";
 import { FormInput } from "../../../../Components/FormInput";
 import { useRegisterForm } from "../../../../Hooks/registroForm";
+import { DeliveryStackParamList } from "../../../../Types/navigation";
 import { PasswordStrength } from "../../Components/PasswordStrength";
-import { PrimaryButton } from "../../Components/PrimaryButton";
-import { RegisterHeader } from "../../Components/RegisterHeader";
+import { PrimaryButton } from "@/Shared/Components/PrimaryButton";
+import { ScreenFooter } from "@/Shared/Components/ScreenFooter";
+import { ScreenHeader } from "@/Shared/Components/ScreenHeader";
+import { StepIndicator } from "@/Shared/Components/StepIndicator";
 import { styles } from "./styles";
 
 export function RegisterPersonalData() {
   const form = useRegisterForm();
 
-  const scrollViewRef = useRef<ScrollView>(null);
-  const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
-  const navigation = useNavigation();
+  const scrollViewRef = useRef<ScrollViewInstance>(null);
+  const navigation =
+    useNavigation<NativeStackNavigationProp<DeliveryStackParamList>>();
 
-  const cpfRef = useRef<TextInput>(null);
-  const emailRef = useRef<TextInput>(null);
-  const phoneRef = useRef<TextInput>(null);
-  const passwordRef = useRef<TextInput>(null);
-  const confirmPasswordRef = useRef<TextInput>(null);
+  const cpfRef = useRef<TextInputInstance>(null);
+  const emailRef = useRef<TextInputInstance>(null);
+  const phoneRef = useRef<TextInputInstance>(null);
+  const passwordRef = useRef<TextInputInstance>(null);
+  const confirmPasswordRef = useRef<TextInputInstance>(null);
 
   useEffect(() => {
     const showEvent =
@@ -42,12 +47,10 @@ export function RegisterPersonalData() {
         clearTimeout(hideTimeout);
         hideTimeout = null;
       }
-      setIsKeyboardVisible(true);
     });
 
     const hideSub = Keyboard.addListener(hideEvent, () => {
       hideTimeout = setTimeout(() => {
-        setIsKeyboardVisible(false);
         scrollViewRef.current?.scrollTo({ y: 0, animated: true });
       }, 80);
     });
@@ -65,7 +68,7 @@ export function RegisterPersonalData() {
 
   return (
     <View style={styles.container}>
-      <RegisterHeader currentStep={1} />
+      <ScreenHeader right={<StepIndicator currentStep={1} />} />
 
       <KeyboardAvoidingView
         style={commonStyles.flex_1}
@@ -171,17 +174,16 @@ export function RegisterPersonalData() {
             onSubmitEditing={() => Keyboard.dismiss()}
           />
         </ScrollView>
-      </KeyboardAvoidingView>
 
-      {!isKeyboardVisible && (
-        <View style={styles.footer}>
+        <ScreenFooter horizontalPadding={20}>
           <PrimaryButton
             label="Continuar"
             onPress={handleContinue}
             disabled={!form.isFormValid}
+            icon="arrow-right"
           />
-        </View>
-      )}
+        </ScreenFooter>
+      </KeyboardAvoidingView>
     </View>
   );
 }

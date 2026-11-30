@@ -1,24 +1,28 @@
+import { PrimaryButton } from "@/Shared/Components/PrimaryButton";
+import { ScreenFooter } from "@/Shared/Components/ScreenFooter";
+import { ScreenHeader } from "@/Shared/Components/ScreenHeader";
+import { StepIndicator } from "@/Shared/Components/StepIndicator";
 import { commonStyles } from "@/Shared/Styles/commonStyles";
 import { RouteProp, useNavigation, useRoute } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useEffect, useRef, useState } from "react";
 import {
-    Image,
-    Keyboard,
-    KeyboardAvoidingView,
-    Platform,
-    ScrollView,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Image,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  ScrollViewInstance,
+  Text,
+  TextInputInstance,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import { FormInput } from "../../../../Components/FormInput";
-import { PrimaryButton } from "../../../../Components/PrimaryButton";
-import { useRegisterForm } from "../../../../Hooks/registroForm";
+import { setRegisterPassword } from "../../../../Hooks/registerDraft";
+import { useRegister } from "../../../../Hooks/useRegister";
 import { CustomerStackParamList } from "../../../../Types/navigation";
 import { PasswordStrength } from "../../Components/PasswordStrength";
-import { RegisterHeader } from "../../Components/RegisterHeader";
 import { styles } from "./styles";
 
 export function RegisterPersonalData() {
@@ -28,21 +32,21 @@ export function RegisterPersonalData() {
   const editParams = route.params;
   const isEditMode = editParams?.editMode === true;
 
-  const form = useRegisterForm({
+  const form = useRegister({
     fullName: editParams?.fullName,
     cpf: editParams?.cpf,
     email: editParams?.email,
   });
 
-  const scrollViewRef = useRef<ScrollView>(null);
+  const scrollViewRef = useRef<ScrollViewInstance>(null);
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
   const navigation =
     useNavigation<NativeStackNavigationProp<CustomerStackParamList>>();
 
-  const cpfRef = useRef<TextInput>(null);
-  const emailRef = useRef<TextInput>(null);
-  const passwordRef = useRef<TextInput>(null);
-  const confirmPasswordRef = useRef<TextInput>(null);
+  const cpfRef = useRef<TextInputInstance>(null);
+  const emailRef = useRef<TextInputInstance>(null);
+  const passwordRef = useRef<TextInputInstance>(null);
+  const confirmPasswordRef = useRef<TextInputInstance>(null);
 
   useEffect(() => {
     const showEvent =
@@ -73,9 +77,7 @@ export function RegisterPersonalData() {
     };
   }, []);
 
-  function handleGoogleLogin() {
-    // Fazer no futuro
-  }
+  function handleGoogleLogin() {}
 
   function handleContinue() {
     if (isEditMode && editParams?.Address) {
@@ -88,7 +90,9 @@ export function RegisterPersonalData() {
       return;
     }
 
-    navigation.navigate("RegisterAuthenticator", {
+    setRegisterPassword(form.password);
+
+    navigation.navigate("RegisterAddressData", {
       fullName: form.fullName,
       cpf: form.cpf,
       email: form.email,
@@ -97,7 +101,7 @@ export function RegisterPersonalData() {
 
   return (
     <View style={styles.container}>
-      <RegisterHeader currentStep={1} />
+      <ScreenHeader right={<StepIndicator currentStep={1} />} />
 
       <KeyboardAvoidingView
         style={commonStyles.flex_1}
@@ -116,7 +120,7 @@ export function RegisterPersonalData() {
           <FormInput
             label="Nome Completo"
             required
-            placeholder="Rafael Monteiro"
+            placeholder="Digite seu nome completo"
             value={form.fullName}
             onChangeText={form.setFullName}
             isValid={form.isFullNameValid}
@@ -144,11 +148,11 @@ export function RegisterPersonalData() {
             ref={emailRef}
             label="E-mail"
             required
-            placeholder="rafael@email.com"
+            placeholder="vitryne@email.com"
             value={form.email}
             onChangeText={form.setEmail}
             isValid={form.isEmailValid}
-            keyboardType="email-Address"
+            keyboardType="email-address"
             autoCapitalize="none"
             returnKeyType="next"
             blurOnSubmit={false}
@@ -174,7 +178,7 @@ export function RegisterPersonalData() {
               <PasswordStrength score={form.passwordScore} />
 
               <Text style={styles.password_hint}>
-                Mínimo 6 caracteres, com 1 número e 1 letra maiúscula.
+                Mínimo 8 caracteres, com 1 número e 1 letra maiúscula.
               </Text>
 
               <FormInput
@@ -192,10 +196,8 @@ export function RegisterPersonalData() {
             </>
           )}
         </ScrollView>
-      </KeyboardAvoidingView>
 
-      {!isKeyboardVisible && (
-        <View style={styles.footer}>
+        <ScreenFooter horizontalPadding={20}>
           <PrimaryButton
             label={isEditMode ? "Salvar alterações" : "Continuar"}
             onPress={handleContinue}
@@ -204,7 +206,7 @@ export function RegisterPersonalData() {
             }
           />
 
-          {!isEditMode && (
+          {!isEditMode && !isKeyboardVisible && (
             <>
               <View style={styles.divider_row}>
                 <View style={styles.divider_line} />
@@ -228,8 +230,8 @@ export function RegisterPersonalData() {
               </TouchableOpacity>
             </>
           )}
-        </View>
-      )}
+        </ScreenFooter>
+      </KeyboardAvoidingView>
     </View>
   );
 }
