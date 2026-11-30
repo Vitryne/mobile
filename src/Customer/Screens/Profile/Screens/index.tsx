@@ -147,7 +147,7 @@ export function Profile() {
 
   return (
     <View style={styles.screen}>
-      <StatusBar barStyle="light-content" backgroundColor="#801DB7" />
+      <StatusBar barStyle="light-content" />
 
       <ProfileHeader
         fullName={fullName}

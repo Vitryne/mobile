@@ -7,11 +7,6 @@
     "icon": "./assets/Images/splash-logo.png",
     "scheme": "vitrynemobile",
     "userInterfaceStyle": "automatic",
-    "splash": {
-      "image": "./assets/Images/splash-logo.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#7E22BC"
-    },
     "ios": {
       "icon": "./assets/expo.icon"
     },

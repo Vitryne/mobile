@@ -10,11 +10,12 @@ import {
   Animated,
   Pressable,
   ScrollView,
+  ScrollViewInstance,
   Text,
-  useWindowDimensions,
-  View,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
+  useWindowDimensions,
+  View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -56,7 +57,7 @@ export function Orders() {
 
   const [scrollX] = useState(() => new Animated.Value(0));
 
-  const carouselRef = useRef<ScrollView>(null);
+  const carouselRef = useRef<ScrollViewInstance>(null);
 
   const snapTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 

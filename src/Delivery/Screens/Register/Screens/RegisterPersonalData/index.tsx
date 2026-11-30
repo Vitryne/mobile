@@ -7,8 +7,9 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
+  ScrollViewInstance,
   Text,
-  TextInput,
+  TextInputInstance,
   View,
 } from "react-native";
 import { FormInput } from "../../../../Components/FormInput";
@@ -24,15 +25,15 @@ import { styles } from "./styles";
 export function RegisterPersonalData() {
   const form = useRegisterForm();
 
-  const scrollViewRef = useRef<ScrollView>(null);
+  const scrollViewRef = useRef<ScrollViewInstance>(null);
   const navigation =
     useNavigation<NativeStackNavigationProp<DeliveryStackParamList>>();
 
-  const cpfRef = useRef<TextInput>(null);
-  const emailRef = useRef<TextInput>(null);
-  const phoneRef = useRef<TextInput>(null);
-  const passwordRef = useRef<TextInput>(null);
-  const confirmPasswordRef = useRef<TextInput>(null);
+  const cpfRef = useRef<TextInputInstance>(null);
+  const emailRef = useRef<TextInputInstance>(null);
+  const phoneRef = useRef<TextInputInstance>(null);
+  const passwordRef = useRef<TextInputInstance>(null);
+  const confirmPasswordRef = useRef<TextInputInstance>(null);
 
   useEffect(() => {
     const showEvent =

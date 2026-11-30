@@ -101,7 +101,7 @@ export function AddressList({ navigation, route }: Props) {
         contentContainerStyle={styles.list_content}
         showsVerticalScrollIndicator={false}
         ListHeaderComponent={
-          error ? <Text style={styles.error_text}>{error}</Text> : null
+          error ? <Text style={styles.error_text}>{error}</Text> : undefined
         }
         ListEmptyComponent={
           <View style={styles.empty_state}>
