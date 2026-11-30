@@ -1,7 +1,14 @@
 import { Feather } from "@expo/vector-icons";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import {
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  TextInputInstance,
+  View,
+} from "react-native";
 import {
   colors,
   commonStyles,
@@ -35,7 +42,7 @@ function formatSeconds(totalSeconds: number) {
 
 export function RegisterAuthenticator({ navigation, route }: Props) {
   const { fullName, cpf, email } = route.params;
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<TextInputInstance>(null);
 
   const [code, setCode] = useState("");
   const [isFocused, setIsFocused] = useState(false);

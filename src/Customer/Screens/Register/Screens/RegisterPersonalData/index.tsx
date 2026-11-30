@@ -12,8 +12,9 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
+  ScrollViewInstance,
   Text,
-  TextInput,
+  TextInputInstance,
   TouchableOpacity,
   View,
 } from "react-native";
@@ -37,15 +38,15 @@ export function RegisterPersonalData() {
     email: editParams?.email,
   });
 
-  const scrollViewRef = useRef<ScrollView>(null);
+  const scrollViewRef = useRef<ScrollViewInstance>(null);
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
   const navigation =
     useNavigation<NativeStackNavigationProp<CustomerStackParamList>>();
 
-  const cpfRef = useRef<TextInput>(null);
-  const emailRef = useRef<TextInput>(null);
-  const passwordRef = useRef<TextInput>(null);
-  const confirmPasswordRef = useRef<TextInput>(null);
+  const cpfRef = useRef<TextInputInstance>(null);
+  const emailRef = useRef<TextInputInstance>(null);
+  const passwordRef = useRef<TextInputInstance>(null);
+  const confirmPasswordRef = useRef<TextInputInstance>(null);
 
   useEffect(() => {
     const showEvent =

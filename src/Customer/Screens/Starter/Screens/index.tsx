@@ -6,10 +6,10 @@ import {
   Image,
   LayoutChangeEvent,
   ListRenderItemInfo,
+  ListViewToken,
   Text,
   useWindowDimensions,
   View,
-  ViewToken,
 } from "react-native";
 import { PrimaryButton } from "../../../../Shared/Components/PrimaryButton";
 import { SecundaryButton } from "../../../Components/SecundaryButton";
@@ -38,7 +38,7 @@ export function Starter({ navigation }: Props) {
   }).current;
 
   const onViewableItemsChanged = useRef(
-    ({ viewableItems }: { viewableItems: ViewToken[] }) => {
+    ({ viewableItems }: { viewableItems: ListViewToken[] }) => {
       if (viewableItems.length > 0 && viewableItems[0].index !== null) {
         setActiveIndex(viewableItems[0].index as number);
       }

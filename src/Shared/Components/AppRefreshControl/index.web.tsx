@@ -1,6 +1,12 @@
 import { colors } from "@/Shared/Styles/commonStyles";
 import { useEffect, useRef, useState } from "react";
-import { Animated, Easing, View, type RefreshControlProps } from "react-native";
+import {
+  Animated,
+  Easing,
+  type RefreshControlProps,
+  View,
+  ViewInstance,
+} from "react-native";
 import Logo from "../../../../assets/Images/logo.svg";
 import {
   CLICK_BLOCK_DISTANCE,
@@ -22,8 +28,8 @@ export function AppRefreshControl({
   style,
   children,
 }: RefreshControlProps) {
-  const containerRef = useRef<View>(null);
-  const contentRef = useRef<View>(null);
+  const containerRef = useRef<ViewInstance>(null);
+  const contentRef = useRef<ViewInstance>(null);
   const onRefreshRef = useRef(onRefresh);
   const refreshingRef = useRef(refreshing);
 

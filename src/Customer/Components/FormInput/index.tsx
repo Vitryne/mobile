@@ -4,6 +4,7 @@ import { useState, type Ref } from "react";
 import {
   Text,
   TextInput,
+  TextInputInstance,
   TextInputProps,
   TouchableOpacity,
   View,
@@ -11,7 +12,7 @@ import {
 import { styles } from "./styles";
 
 type FormInputProps = TextInputProps & {
-  ref?: Ref<TextInput>;
+  ref?: Ref<TextInputInstance>;
   label: string;
   required?: boolean;
   isValid?: boolean;

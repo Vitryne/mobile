@@ -7,8 +7,9 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
+  ScrollViewInstance,
   Text,
-  TextInput,
+  TextInputInstance,
   View,
 } from "react-native";
 import { FormInput } from "../../../../Components/FormInput";
@@ -35,17 +36,17 @@ export function RegisterAddressData() {
   const { fullName, cpf, email, initialAddress, editMode } = route.params;
   const form = useAddressForm(initialAddress);
 
-  const scrollViewRef = useRef<ScrollView>(null);
+  const scrollViewRef = useRef<ScrollViewInstance>(null);
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
   const navigation =
     useNavigation<NativeStackNavigationProp<CustomerStackParamList>>();
 
-  const cepRef = useRef<TextInput>(null);
-  const cityRef = useRef<TextInput>(null);
-  const streetRef = useRef<TextInput>(null);
-  const numberRef = useRef<TextInput>(null);
-  const neighborhoodRef = useRef<TextInput>(null);
-  const complementRef = useRef<TextInput>(null);
+  const cepRef = useRef<TextInputInstance>(null);
+  const cityRef = useRef<TextInputInstance>(null);
+  const streetRef = useRef<TextInputInstance>(null);
+  const numberRef = useRef<TextInputInstance>(null);
+  const neighborhoodRef = useRef<TextInputInstance>(null);
+  const complementRef = useRef<TextInputInstance>(null);
 
   useEffect(() => {
     const showEvent =
