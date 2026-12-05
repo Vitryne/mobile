@@ -1,15 +1,12 @@
 {
   "expo": {
-    "name": "vitryne-mobile",
+    "name": "Vitryne",
     "slug": "vitryne-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/Images/splash-logo.png",
     "scheme": "vitrynemobile",
     "userInterfaceStyle": "automatic",
-    "ios": {
-      "icon": "./assets/expo.icon"
-    },
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#7E22BC",
@@ -20,7 +17,7 @@
     },
     "web": {
       "output": "single",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/Images/splash-logo.png"
     },
     "plugins": [
       [
